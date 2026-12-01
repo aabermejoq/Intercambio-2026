@@ -1,0 +1,22 @@
+# Instrucciones para participantes
+
+Puedes copiar y pegar este texto en el grupo.
+
+---
+
+🎅 **El Expediente Secreto de Santa**
+
+**Antes del sorteo: crea tu expediente**
+1. Entra al enlace del intercambio.
+2. Toca **Crear mi expediente**, elige tu personaje navideño y contesta (unos 5 minutos; si te sales, tu avance se guarda).
+3. Al final toca el botón para **enviárselo al organizador**. Así aparecerás en el directorio de todos.
+4. ¿Quieres cambiar algo? En el inicio toca **Editar mi expediente** y vuelve a enviarlo.
+
+**Después del sorteo: descubre qué regalar**
+1. Entra al mismo enlace.
+2. Escribe en el buscador el nombre de la persona que te tocó y toca su tarjeta.
+3. Lee sus gustos y las ideas de regalo. Toca el ♡ para guardar tus favoritas.
+
+Tu expediente lo podrán ver todas las personas del intercambio, así que comparte solo lo que te sientas cómodo compartiendo.
+
+Presupuesto: **$300 a $400 MXN**.
