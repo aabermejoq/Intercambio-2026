@@ -35,25 +35,3 @@ Directorio navideño de gustos para un intercambio de unas 35 personas. Cada par
 | `fuentes/` | Tipografías incluidas (Fraunces, DM Sans, Caveat; licencia SIL OFL). |
 | `docs/` | Guías para el organizador y participantes, privacidad y pruebas. |
 | `pruebas/` | Pruebas automáticas y generador de datos de ejemplo. |
-
-## Publicar gratis en GitHub Pages (10 minutos)
-
-1. Crea una cuenta gratuita en <https://github.com>.
-2. Toca **+** → **New repository**. Nombre: por ejemplo `intercambio-2026`. Elige **Public** y toca **Create repository**.
-3. Toca **uploading an existing file**, descomprime el ZIP y arrastra **el contenido** de la carpeta `expediente-santa` (no la carpeta). Toca **Commit changes**.
-4. **Settings** → **Pages** → *Deploy from a branch* → rama **main**, carpeta **/ (root)** → **Save**.
-5. En 1 o 2 minutos aparecerá tu enlace: `https://TU-USUARIO.github.io/intercambio-2026/`
-6. Edita `js/config.js` en GitHub (ícono del lápiz): `nombreOrganizador`, `fechaIntercambio`, `participantesEsperados` y, si quieres, `whatsappOrganizador` (ej. `"5215512345678"`) y `repositorioGithub` (ej. `"tu-usuario/intercambio-2026"`). **Commit changes**.
-7. Abre el enlace: verás tres tarjetas de ejemplo. Tócalas para ver cómo luce un expediente.
-8. Tu oficina está en `https://TU-USUARIO.github.io/intercambio-2026/admin.html`. No la compartas.
-
-Comparte con los participantes **solo** el enlace principal. El resto está en `docs/ORGANIZADOR.md`.
-
-## Probar en tu computadora (opcional)
-
-```bash
-cd expediente-santa
-python3 -m http.server 8000
-# abre http://localhost:8000
-```
-(Con doble clic sobre `index.html` el directorio no puede leer su archivo; usa el servidor.)
