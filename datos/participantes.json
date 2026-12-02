@@ -5,16 +5,6 @@
  "participantes": [
   {
    "v": 2,
-   "palabras": [
-    "curiosa",
-    "cafetera",
-    "risueña"
-   ],
-   "personalidad": [
-    "calma",
-    "curiosidad",
-    "hogareno"
-   ],
    "intereses": [
     "cafe",
     "chocolate",
@@ -29,15 +19,6 @@
     "cafeterias",
     "museos"
    ],
-   "interesesOtro": "Los gatos y el bordado",
-   "obsesiones": {
-    "comprar": "Libretas y plumas bonitas",
-    "tienda": "Una librería de viejo o un vivero",
-    "tema": "Las novelas de misterio",
-    "recomiendas": "Los podcasts de historia",
-    "lujo": "Un buen café de olla los domingos",
-    "alegra": "Un pan dulce con café"
-   },
    "favoritos": {
     "marcas": "Café Punta del Cielo, Moleskine, Pilot",
     "productos": "Las plumas Pilot G2 y las velas de vainilla",
@@ -56,25 +37,19 @@
     "terracota",
     "beige"
    ],
-   "coloresNo": [
-    "rosa",
-    "plateado"
-   ],
    "deseos": {
-    "tiempo": "Una lámpara para leer en la cama",
-    "util": "Un organizador para mi escritorio",
-    "nunca": "Una vela de soya de las caras"
+    "tiempo": "Una lámpara para leer en la cama"
    },
    "ideas": [
     {
      "nombre": "Una libreta de pasta dura con hojas punteadas",
-     "categoria": "papeleria",
+     "categoria": "",
      "prioridad": "encantaria",
      "enlace": ""
     },
     {
      "nombre": "Una suculenta en maceta de barro",
-     "categoria": "plantas",
+     "categoria": "",
      "prioridad": "sorpresa",
      "enlace": ""
     }
@@ -85,19 +60,13 @@
    ],
    "formato": "varios",
    "sorpresas": "ambas",
-   "aromas": [
-    "vainilla",
-    "canela"
-   ],
    "restricciones": [
     "sin-alcohol"
    ],
-   "restriccionesTexto": "",
    "noRecibir": [
     "no-ropa"
    ],
    "noRecibirTexto": "Nada de tazas, ya tengo demasiadas.",
-   "yaTengo": "Termos y tazas",
    "ultimaPista": "Piensa en una tarde lluviosa, una cobija y algo que me acompañe mientras leo.",
    "creado": "2026-12-01T12:00:00.000Z",
    "actualizado": "2026-12-01T12:00:00.000Z",
@@ -112,16 +81,6 @@
   },
   {
    "v": 2,
-   "palabras": [
-    "gamer",
-    "bromista",
-    "futbolero"
-   ],
-   "personalidad": [
-    "humor",
-    "energia",
-    "social"
-   ],
    "intereses": [
     "videojuegos",
     "anime",
@@ -132,14 +91,6 @@
     "series",
     "musica"
    ],
-   "interesesOtro": "",
-   "obsesiones": {
-    "comprar": "Figuras de anime",
-    "tienda": "Una tienda de videojuegos",
-    "tema": "El futbol y los torneos de esports",
-    "lujo": "Unas alitas los viernes",
-    "alegra": "Una partida con mis amigos"
-   },
    "favoritos": {
     "marcas": "Nintendo, Adidas",
     "productos": "Las papas enchiladas y los audífonos con cancelación",
@@ -157,17 +108,13 @@
     "azul",
     "rojo"
    ],
-   "coloresNo": [
-    "amarillo"
-   ],
    "deseos": {
-    "tiempo": "Unos audífonos inalámbricos",
-    "util": "Una batería portátil"
+    "tiempo": "Unos audífonos inalámbricos"
    },
    "ideas": [
     {
      "nombre": "Audífonos inalámbricos",
-     "categoria": "tecnologia",
+     "categoria": "",
      "prioridad": "encantaria",
      "enlace": ""
     }
@@ -178,18 +125,15 @@
    ],
    "formato": "uno",
    "sorpresas": "si",
-   "aromas": [],
    "restricciones": [
     "sin-nueces"
    ],
-   "restriccionesTexto": "Alergia al cacahuate",
    "noRecibir": [
     "no-velas",
     "no-cosmeticos",
     "no-decoracion"
    ],
-   "noRecibirTexto": "",
-   "yaTengo": "",
+   "noRecibirTexto": "Alergia al cacahuate",
    "ultimaPista": "Algo que use todos los días en el camión.",
    "creado": "2026-12-01T12:00:00.000Z",
    "actualizado": "2026-12-01T12:00:00.000Z",
@@ -204,16 +148,6 @@
   },
   {
    "v": 2,
-   "palabras": [
-    "serena",
-    "viajera",
-    "ordenada"
-   ],
-   "personalidad": [
-    "orden",
-    "detallista",
-    "calma"
-   ],
    "intereses": [
     "te",
     "skincare",
@@ -224,14 +158,6 @@
     "organizadores",
     "fotografia"
    ],
-   "interesesOtro": "El yoga",
-   "obsesiones": {
-    "comprar": "Mascarillas faciales",
-    "tienda": "Una tienda de cosméticos",
-    "tema": "Planear viajes",
-    "lujo": "Una clase de yoga",
-    "alegra": "Un té caliente"
-   },
    "favoritos": {
     "marcas": "Decathlon, The Ordinary",
     "productos": "El protector solar sin aroma",
@@ -247,23 +173,19 @@
     "beige",
     "pastel"
    ],
-   "coloresNo": [
-    "negro"
-   ],
    "deseos": {
-    "tiempo": "Organizadores para la maleta",
-    "nunca": "Un kit de skincare bonito"
+    "tiempo": "Organizadores para la maleta"
    },
    "ideas": [
     {
      "nombre": "Organizadores de maleta",
-     "categoria": "viaje",
+     "categoria": "",
      "prioridad": "encantaria",
      "enlace": ""
     },
     {
      "nombre": "Un tapete de yoga",
-     "categoria": "deporte",
+     "categoria": "",
      "prioridad": "gustaria",
      "enlace": ""
     }
@@ -274,20 +196,15 @@
    ],
    "formato": "igual",
    "sorpresas": "lista",
-   "aromas": [
-    "sin-aroma"
-   ],
    "restricciones": [
     "sin-fragancias",
     "sin-cafeina",
     "vegano"
    ],
-   "restriccionesTexto": "",
    "noRecibir": [
     "no-dulces"
    ],
    "noRecibirTexto": "",
-   "yaTengo": "",
    "ultimaPista": "Me encanta todo lo que me ayude a viajar ligera.",
    "creado": "2026-12-01T12:00:00.000Z",
    "actualizado": "2026-12-01T12:00:00.000Z",
