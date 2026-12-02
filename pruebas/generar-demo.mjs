@@ -36,6 +36,7 @@ const perfiles = [
     tiposRegalo: ["util", "experiencia"], formato: "igual", sorpresas: "lista", aromas: ["sin-aroma"], restricciones: ["sin-fragancias", "sin-cafeina", "vegano"],
     noRecibir: ["no-dulces"], ultimaPista: "Me encanta todo lo que me ayude a viajar ligera." })
 ];
+for (const p of perfiles) { delete p.obsesiones; delete p.palabras; delete p.personalidad; delete p.interesesOtro; delete p.yaTengo; delete p.aromas; delete p.coloresNo; if (p.deseos) { delete p.deseos.util; delete p.deseos.nunca; } p.ideas = (p.ideas || []).map((i) => ({ ...i, categoria: "" })); if (p.restriccionesTexto) { p.noRecibirTexto = [p.noRecibirTexto, p.restriccionesTexto].filter(Boolean).join(" "); } delete p.restriccionesTexto; }
 fs.writeFileSync(dir + "/datos/participantes.json", JSON.stringify({ formato: "directorio-santa", version: 2, actualizado: t, participantes: perfiles }, null, 1));
 const sinMarca = perfiles.map((p) => { const c = { ...p }; delete c.ejemplo; return { perfil: c, clave: "", recibido: t }; });
 fs.writeFileSync(dir + "/datos/ejemplo-respaldo.json", JSON.stringify({ formato: "respaldo-directorio-santa", version: 2, exportado: t, participantes: sinMarca, pendientes: [] }, null, 2));
