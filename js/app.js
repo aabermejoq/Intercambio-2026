@@ -17,8 +17,7 @@
   const CLAVE_BANDEJA = "santa.bandeja";
   const AVISO_PRIVACIDAD = "Este expediente será visible para todas las personas que participan en el intercambio. Comparte únicamente información que te sientas cómodo compartiendo.";
   const CLAVE_MIOS = "santa.mios";
-  const MAX_IDEAS = 3;
-
+  
   /* ------------------------------------------------------------------ */
   /* Perfil y utilidades de rutas                                        */
   /* ------------------------------------------------------------------ */
@@ -26,7 +25,7 @@
     return {
       v: 2, id: S.idAleatorio(), nombre: "", apodo: "", avatar: "", emoji: "", frase: "", palabras: ["", "", ""], personalidad: [],
       intereses: [], interesesOtro: "", obsesiones: {}, favoritos: {}, estilos: [], coloresFav: [], coloresNo: [], deseos: {},
-      ideas: [{ nombre: "", categoria: "", prioridad: "encantaria", enlace: "" }],
+      modo: "", ideas: [], notaRegalo: "",
       tiposRegalo: [], formato: "", sorpresas: "", aromas: [], restricciones: [], restriccionesTexto: "",
       noRecibir: [], noRecibirTexto: "", yaTengo: "", ultimaPista: ""
     };
@@ -98,7 +97,7 @@
       ${opciones
         .map(
           (op) => `<button type="button" class="chip ${sel.has(op.id) ? "activo" : ""}" data-multi="${ruta}" data-valor="${op.id}" aria-pressed="${sel.has(op.id)}" ${o.max ? `data-max="${o.max}"` : ""} ${op.exclusivo ? "data-exclusivo" : ""}>
-            ${o.swatch ? `<i class="chip-swatch" style="background:${op.hex}"></i>` : ""}<span>${esc(op.label)}</span></button>`
+            ${o.swatch ? `<i class="chip-swatch" style="background:${op.hex}"></i>` : ""}${op.icono ? `<span class="chip-icono" aria-hidden="true">${op.icono}</span>` : ""}<span>${esc(op.label)}</span></button>`
         )
         .join("")}
     </div>`;
@@ -108,7 +107,7 @@
     const v = valor(ruta);
     return `<div class="chips chips-uno ${o.clase || ""}" role="radiogroup" ${o.etiqueta ? `aria-label="${esc(o.etiqueta)}"` : ""}>
       ${opciones
-        .map((op) => `<button type="button" role="radio" class="chip ${v === op.id ? "activo" : ""}" data-uno="${ruta}" data-valor="${op.id}" aria-checked="${v === op.id}"><span>${esc(op.label)}</span></button>`)
+        .map((op) => `<button type="button" role="radio" class="chip ${v === op.id ? "activo" : ""}" data-uno="${ruta}" data-valor="${op.id}" aria-checked="${v === op.id}">${op.icono ? `<span class="chip-icono" aria-hidden="true">${op.icono}</span>` : ""}<span>${esc(op.label)}</span></button>`)
         .join("")}
     </div>`;
   }
@@ -132,149 +131,159 @@
   /* ------------------------------------------------------------------ */
   /* Etapas y pasos                                                      */
   /* ------------------------------------------------------------------ */
-  const ETAPAS = [
-    { n: 1, titulo: "¿Quién eres?", tema: "ficha", sello: "Ficha de identificación" },
-    { n: 2, titulo: "Tus gustos", tema: "inventario", sello: "Inventario de gustos" },
-    { n: 3, titulo: "Tus favoritos", tema: "cuaderno", sello: "Notas de campo" },
-    { n: 4, titulo: "Tu regalo ideal", tema: "etiquetas", sello: "Lista de deseos" },
-    { n: 5, titulo: "Últimas pistas", tema: "carta", sello: "Carta sellada" }
-  ];
+  /*
+   * Dos caminos:
+   *  - "lista":  de una a tres opciones de regalo (lo más rápido).
+   *  - "gustos": sus gustos y preferencias para que quien regale decida.
+   *  - "ambos":  sus opciones y además sus gustos.
+   */
+  const MODOS = {
+    lista: ["bienvenida", "quien", "opciones"],
+    gustos: ["bienvenida", "quien", "gustos", "favoritos", "no"],
+    ambos: ["bienvenida", "quien", "opciones", "gustos", "favoritos", "no"]
+  };
+  const pasosActivos = () => (MODOS[estado.perfil && estado.perfil.modo] || ["bienvenida"]).map((id) => PASOS[id]);
 
-  const PASOS = [
-    {
-      etapa: 1,
+  function asegurarOpciones() {
+    const p = estado.perfil;
+    if (!Array.isArray(p.ideas)) p.ideas = [];
+    if (!p.ideas.length) p.ideas.push({ nombre: "", enlace: "" });
+  }
+
+  const PASOS = {
+    bienvenida: {
+      id: "bienvenida",
+      nombre: "Bienvenida",
+      tema: "carta",
+      sello: "Polo Norte",
+      titulo: "¡Feliz Navidad! 🎄",
+      sinSiguiente: true,
+      html: () => {
+        const m = estado.perfil.modo;
+        return `
+        <div class="bienvenida">
+          <p class="bienvenida-texto">Este año queremos que todos reciban algo que de verdad les guste. Así funciona nuestro intercambio:</p>
+          <ol class="pasos-intercambio">
+            <li><span>1</span><div><b>Llenas tu expediente</b> aquí. Toma de 1 a 3 minutos.</div></li>
+            <li><span>2</span><div><b>Hacemos el sorteo</b> con papelitos, como siempre.</div></li>
+            <li><span>3</span><div><b>Quien te toque te busca</b> en el directorio y elige tu regalo de $${CFG.presupuestoMin || 300} a $${CFG.presupuestoMax || 400}.</div></li>
+          </ol>
+          <h3 class="bienvenida-pregunta">¿Cómo quieres ayudar a tu amigo secreto?</h3>
+          <div class="opciones-modo">
+            <button type="button" class="tarjeta-modo ${m === "lista" || m === "ambos" ? "activo" : ""}" data-modo="lista">
+              <span class="modo-icono" aria-hidden="true">🎁</span>
+              <b>Ya sé qué quiero</b>
+              <small>Escribe una, dos o tres opciones de regalo. Es lo más rápido: 1 minuto.</small>
+            </button>
+            <button type="button" class="tarjeta-modo ${m === "gustos" ? "activo" : ""}" data-modo="gustos">
+              <span class="modo-icono" aria-hidden="true">✨</span>
+              <b>Prefiero que me sorprendan</b>
+              <small>Toca tus gustos (sin escribir nada) y quien te regale elegirá por ti. Unos 2 minutos.</small>
+            </button>
+          </div>
+        </div>`;
+      }
+    },
+    quien: {
+      id: "quien",
+      nombre: "Quién eres",
+      tema: "ficha",
+      sello: "Ficha de identificación",
       titulo: "Preséntate",
       intro: "Así te encontrarán en el directorio. Solo tu nombre, sin apellidos.",
-      html: () => `
-        <div class="ficha-foto" aria-hidden="true">${estado.perfil.avatar ? P.avatarSVG(estado.perfil.avatar) : "<span>?</span>"}</div>
-        <div class="ficha-campos">
-          ${campoTexto("nombre", "¿Cómo te llamas?", { placeholder: "Ej. Mariana", max: 40, ayuda: "Si hay alguien con tu mismo nombre, agrega la inicial de tu apellido." })}
-          ${campoTexto("apodo", "¿Cómo te gusta que te digan?", { opcional: true, placeholder: "Ej. Mari", max: 30 })}
-          ${campoTexto("frase", "Descríbete en una frase", { opcional: true, placeholder: "Ej. Fan del café, los gatos y las series de misterio", max: 90 })}
-        </div>`,
+      html: () => {
+        const v = estado.perfil.avatar;
+        return `
+        ${campoTexto("nombre", "¿Cómo te llamas?", { placeholder: "Ej. Mariana", max: 40, ayuda: "Si hay alguien con tu mismo nombre, agrega la inicial de tu apellido." })}
+        ${campoTexto("apodo", "¿Cómo te gusta que te digan?", { opcional: true, placeholder: "Ej. Mari", max: 30 })}
+        <fieldset class="grupo-chips"><legend>Elige tu personaje navideño</legend>
+          <div class="avatares-rejilla" role="radiogroup" aria-label="Personaje navideño">
+            ${P.avatares.map((a) => `<button type="button" role="radio" class="opcion-avatar ${v === a.id ? "activo" : ""}" data-uno="avatar" data-valor="${a.id}" aria-checked="${v === a.id}" aria-label="${esc(a.label)}">${P.avatarSVG(a.id)}<small>${esc(a.label)}</small></button>`).join("")}
+          </div>
+        </fieldset>
+        <fieldset class="grupo-chips"><legend>Y un emoji que te represente</legend>
+          <div class="chips chips-emoji" role="radiogroup" aria-label="Emoji">
+            ${P.emojis.map((e) => `<button type="button" role="radio" class="chip chip-emoji ${estado.perfil.emoji === e ? "activo" : ""}" data-uno="emoji" data-valor="${e}" aria-checked="${estado.perfil.emoji === e}"><span>${e}</span></button>`).join("")}
+          </div>
+        </fieldset>`;
+      },
       validar: () => {
         const p = estado.perfil;
         if (!String(p.nombre || "").trim() && !String(p.apodo || "").trim()) return "Escribe tu nombre o cómo te gusta que te digan.";
         return null;
       }
     },
-    {
-      etapa: 1,
-      titulo: "Elige tu personaje navideño",
-      intro: "Será tu foto en el directorio. Abajo puedes elegir un emoji.",
+    opciones: {
+      id: "opciones",
+      nombre: "Tus opciones",
+      tema: "etiquetas",
+      sello: "Lista de deseos",
+      titulo: "Tus opciones de regalo",
+      intro: `Escribe una, dos o tres cosas que te gustaría recibir, de $${CFG.presupuestoMin || 300} a $${CFG.presupuestoMax || 400}. Si pones varias, quien te regale elegirá una.`,
       html: () => {
-        const v = estado.perfil.avatar;
-        return `<div class="avatares-rejilla" role="radiogroup" aria-label="Personaje navideño">
-          ${P.avatares.map((a) => `<button type="button" role="radio" class="opcion-avatar ${v === a.id ? "activo" : ""}" data-uno="avatar" data-valor="${a.id}" aria-checked="${v === a.id}" aria-label="${esc(a.label)}">${P.avatarSVG(a.id)}<small>${esc(a.label)}</small></button>`).join("")}
-        </div>
-        <fieldset class="grupo-chips"><legend>Tu emoji</legend>
-          <div class="chips chips-emoji" role="radiogroup" aria-label="Emoji">
-            ${P.emojis.map((e) => `<button type="button" role="radio" class="chip chip-emoji ${estado.perfil.emoji === e ? "activo" : ""}" data-uno="emoji" data-valor="${e}" aria-checked="${estado.perfil.emoji === e}"><span>${e}</span></button>`).join("")}
-          </div>
-          ${campoTexto("emojiOtro", "¿Otro? Escríbelo aquí", { opcional: true, max: 8, placeholder: "🦖", clase: "campo-corto" })}
-        </fieldset>`;
-      }
-    },
-    {
-      etapa: 2,
-      titulo: "¿Qué te gusta?",
-      intro: "Toca todo lo que te guste. Mientras más elijas, mejores pistas.",
-      html: () => grupoIntereses("comida") + grupoIntereses("entretenimiento") + grupoIntereses("hobbies")
-    },
-    {
-      etapa: 2,
-      titulo: "¿Qué más disfrutas?",
-      intro: "Lo último de esta etapa.",
-      html: () => grupoIntereses("cuidado") + grupoIntereses("estilo-acc") + grupoIntereses("hogar") + grupoIntereses("cultura") + otroInteres()
-    },
-    {
-      etapa: 3,
-      titulo: "Tus favoritos",
-      intro: "Lo que más ayuda a quien te va a regalar. Deja en blanco lo que no aplique.",
-      html: () => `
-        ${campoTexto("favoritos.marcas", "Marcas favoritas", { placeholder: "Ej. de ropa, café, cosméticos, tenis…", max: 160 })}
-        ${campoTexto("favoritos.productos", "Productos que te encantan", { placeholder: "Ej. un shampoo, unas galletas, una pluma…", max: 160 })}
-        ${campoTexto("favoritos.equipos", "Equipo al que le vas", { placeholder: "Ej. Pumas, Chivas, Diablos Rojos…", max: 120 })}
-        ${campoTexto("favoritos.prendas", "Prendas y accesorios que te gusta usar", { placeholder: "Ej. sudaderas, gorras, aretes pequeños…", max: 160 })}
-        ${campoTexto("favoritos.libros", "Libros que tienes pendientes", { placeholder: "Títulos o autores", max: 160 })}`
-    },
-    {
-      etapa: 3,
-      titulo: "¿Cuál es tu estilo?",
-      intro: "Elige los que quieras y tus colores favoritos.",
-      html: () => {
-        const sel = new Set(estado.perfil.estilos);
-        return `<div class="estilos-rejilla" role="group" aria-label="Estilos">
-          ${P.estilos
-            .map(
-              (e) => `<button type="button" class="tarjeta-estilo ${sel.has(e.id) ? "activo" : ""}" data-multi="estilos" data-valor="${e.id}" aria-pressed="${sel.has(e.id)}">
-                <span class="estilo-ilustracion">${e.svg}</span>
-                <b>${esc(e.label)}</b><small>${esc(e.desc)}</small>
-                <span class="marca-check" aria-hidden="true">✓</span>
-              </button>`
-            )
-            .join("")}
-        </div>
-        <fieldset class="grupo-chips"><legend>Colores que me encantan</legend>${chipsMulti("coloresFav", P.colores, { swatch: true, clase: "chips-color", etiqueta: "Colores favoritos" })}</fieldset>`;
-      }
-    },
-    {
-      etapa: 4,
-      titulo: "Tu lista de deseos",
-      intro: "Opcional: si no se te ocurre nada concreto, sigue adelante.",
-      html: () => {
-        const ideas = estado.perfil.ideas || [];
+        asegurarOpciones();
+        const ambos = estado.perfil.modo === "ambos";
         return `
-        ${campoArea("deseos.tiempo", "¿Hay algo que llevas tiempo queriendo comprar?", { placeholder: "Ej. unos audífonos, un buen termo, un libro…" })}
-        <ul class="ideas-editor">
-          ${ideas
+        <ol class="ideas-editor">
+          ${estado.perfil.ideas
             .map(
-              (it, i) => `<li class="idea-editor">
-                <div class="idea-editor-cabeza"><span class="etiqueta-hoyo" aria-hidden="true"></span><b>Idea ${i + 1}</b>
-                  <button type="button" class="btn-texto btn-quitar" data-quitar-idea="${i}" aria-label="Quitar la idea ${i + 1}">Quitar</button></div>
-                ${campoTexto(`ideas.${i}.nombre`, "¿Qué te gustaría recibir?", { placeholder: "Ej. una taza bonita para el café", max: 120 })}
-                <div class="campo"><span class="etiqueta-campo">¿Qué tanto lo quieres?</span>${chipsUno(`ideas.${i}.prioridad`, P.prioridades, { clase: "chips-prioridad", etiqueta: "Prioridad" })}</div>
+              (_, i) => `<li class="idea-editor">
+                <div class="idea-editor-cabeza"><span class="etiqueta-hoyo" aria-hidden="true"></span><b>Opción ${i + 1}</b>${i === 0 && estado.perfil.ideas.length > 1 ? '<small class="opcional">la que más te gustaría</small>' : ""}
+                  ${i > 0 ? `<button type="button" class="btn-texto btn-quitar" data-quitar-idea="${i}" aria-label="Quitar la opción ${i + 1}">Quitar</button>` : ""}</div>
+                ${campoTexto(`ideas.${i}.nombre`, "¿Qué te gustaría?", { placeholder: ["Ej. unos audífonos inalámbricos", "Ej. un termo para el café", "Ej. un libro de cocina mexicana"][i], max: 120 })}
                 ${campoTexto(`ideas.${i}.enlace`, "Enlace de referencia", { opcional: true, tipo: "url", inputmode: "url", placeholder: "https://…", max: 400 })}
               </li>`
             )
             .join("")}
-        </ul>
-        ${ideas.length < MAX_IDEAS ? `<button type="button" class="btn btn-secundario btn-ancho" data-agregar-idea>＋ Agregar ${ideas.length ? "otra idea" : "una idea"}</button>` : ""}`;
+        </ol>
+        ${estado.perfil.ideas.length < 3 ? `<button type="button" class="btn btn-secundario btn-ancho" data-agregar-idea>＋ Agregar ${estado.perfil.ideas.length === 1 ? "otra opción (opcional)" : "una tercera opción (opcional)"}</button>` : ""}
+        ${campoTexto("notaRegalo", "¿Algún detalle que ayude?", { opcional: true, placeholder: "Ej. talla M, de preferencia en color verde, lo venden en…", max: 160 })}
+        <div class="caja-gustos ${ambos ? "activo" : ""}">
+          ${ambos
+            ? `<p><b>✓ También vas a contar tus gustos.</b> Así tu amigo secreto tendrá más pistas.</p><button type="button" class="btn-texto" data-modo-cambio="lista">Mejor solo mis opciones</button>`
+            : `<p><b>¿Quieres darle más pistas?</b> Si te late, cuéntale también tus gustos (2 minutos más). Es opcional.</p><button type="button" class="btn btn-secundario btn-chico" data-modo-cambio="ambos">Sí, agregar mis gustos</button>`}
+        </div>`;
+      },
+      validar: () => (estado.perfil.ideas.some((i) => i && String(i.nombre || "").trim()) ? null : "Escribe por lo menos una opción de regalo.")
+    },
+    gustos: {
+      id: "gustos",
+      nombre: "Tus gustos",
+      tema: "inventario",
+      sello: "Inventario de gustos",
+      titulo: "¿Qué te gusta?",
+      intro: "Toca todo lo que te guste. Mientras más elijas, mejores pistas.",
+      html: () => P.interesesGrupos.map((g) => grupoIntereses(g.id)).join("")
+    },
+    favoritos: {
+      id: "favoritos",
+      nombre: "Tus favoritos",
+      tema: "cuaderno",
+      sello: "Notas de campo",
+      titulo: "Tus favoritos",
+      intro: "Toca lo que aplique y sigue.",
+      html: () => {
+        const ints = estado.perfil.intereses || [];
+        return `
+        <fieldset class="grupo-chips"><legend>Prefiero un regalo…</legend>${chipsMulti("tiposRegalo", P.tiposRegalo, { etiqueta: "Tipo de regalo" })}</fieldset>
+        <fieldset class="grupo-chips"><legend>Mi estilo es…</legend>${chipsMulti("estilos", P.estilos, { clase: "chips-compactas", etiqueta: "Estilo" })}</fieldset>
+        <fieldset class="grupo-chips"><legend>Me gusta usar…</legend>${chipsMulti("favoritos.prendas", P.prendas, { clase: "chips-compactas", etiqueta: "Prendas y accesorios" })}</fieldset>
+        ${ints.includes("deportes") ? campoTexto("favoritos.equipos", "¿A qué equipo le vas? ⚽", { opcional: true, placeholder: "Ej. Pumas, Diablos Rojos, Real Madrid…", max: 80 }) : ""}
+        ${ints.includes("lectura") ? `<fieldset class="grupo-chips"><legend>Me gustan los libros de…</legend>${chipsMulti("favoritos.libros", P.generosLibro, { clase: "chips-compactas", etiqueta: "Géneros de libros" })}</fieldset>` : ""}`;
       }
     },
-    {
-      etapa: 4,
-      titulo: "¿Qué tipo de regalo prefieres?",
-      intro: "Tres preguntas rápidas.",
-      html: () => `
-        <fieldset class="grupo-chips"><legend>Prefiero algo…</legend>${chipsMulti("tiposRegalo", P.tiposRegalo, { etiqueta: "Tipo de regalo" })}</fieldset>
-        <fieldset class="grupo-chips"><legend>¿Un solo regalo o varios detalles pequeños?</legend>${chipsUno("formato", P.formato, { etiqueta: "Formato" })}</fieldset>
-        <fieldset class="grupo-chips"><legend>¿Te gustan las sorpresas?</legend>${chipsUno("sorpresas", P.sorpresas, { etiqueta: "Sorpresas" })}</fieldset>`
-    },
-    {
-      etapa: 5,
+    no: {
+      id: "no",
+      nombre: "Lo que no",
+      tema: "telegrama",
+      sello: "Telegrama urgente",
       titulo: "Lo que definitivamente NO",
-      intro: "Para que nadie se equivoque. Todo es opcional.",
+      intro: "Para que nadie se equivoque. Si no aplica, solo toca «Guardar».",
       html: () => `
         <fieldset class="grupo-chips"><legend>No puedo consumir o usar…</legend>${chipsMulti("restricciones", P.restricciones, { clase: "chips-no", etiqueta: "Restricciones" })}</fieldset>
-        <fieldset class="grupo-chips"><legend>No me gustaría recibir…</legend>${chipsMulti("noRecibir", P.noRecibir, { clase: "chips-no", etiqueta: "No quiere recibir" })}</fieldset>
-        ${campoArea("noRecibirTexto", "¿Algo más que debamos evitar?", { placeholder: "Ej. alergias, cosas que ya tienes de sobra, nada de peluches…" })}`
-    },
-    {
-      etapa: 5,
-      titulo: "La última pista",
-      intro: "",
-      html: () => `
-        <div class="carta">
-          <p class="carta-saludo">Querido amigo secreto:</p>
-          <label for="c-ultimaPista" class="carta-pregunta">Si pudieras darle una pista a tu amigo secreto sin decirle exactamente qué quieres, ¿qué le dirías?</label>
-          <textarea id="c-ultimaPista" class="letra-mano" data-ruta="ultimaPista" rows="4" maxlength="400" placeholder="Escribe aquí tu pista…">${esc(valor("ultimaPista"))}</textarea>
-          <p class="carta-firma">Con cariño, <b>${esc(estado.perfil.apodo || estado.perfil.nombre || "yo")}</b></p>
-          <p class="nota-seguridad aviso-visible">${esc(AVISO_PRIVACIDAD)}</p>
-          <span class="sello-cera grande" aria-hidden="true">S</span>
-        </div>`
+        <fieldset class="grupo-chips"><legend>No me gustaría recibir…</legend>${chipsMulti("noRecibir", P.noRecibir, { clase: "chips-no", etiqueta: "No quiere recibir" })}</fieldset>`
     }
-  ];
+  };
 
   /* ------------------------------------------------------------------ */
   /* Borrador y guardado automático                                      */
@@ -306,30 +315,35 @@
   /* Pintar cuestionario                                                 */
   /* ------------------------------------------------------------------ */
   function pintarPaso(direccion) {
-    const paso = PASOS[estado.paso];
-    const etapa = ETAPAS[paso.etapa - 1];
+    const pasos = pasosActivos();
+    estado.paso = Math.min(estado.paso, pasos.length - 1);
+    const paso = pasos[estado.paso];
     const hoja = $("#hoja");
-    const primeroDeEtapa = estado.paso === 0 || PASOS[estado.paso - 1].etapa !== paso.etapa;
+    const total = MODOS[estado.perfil.modo] ? pasos.length - 1 : 0;
+    const ultimo = estado.paso === pasos.length - 1 && !paso.sinSiguiente;
 
-    hoja.className = "hoja tema-" + etapa.tema + (direccion === "atras" ? " entrar-atras" : " entrar");
+    hoja.className = "hoja tema-" + paso.tema + (direccion === "atras" ? " entrar-atras" : " entrar");
     hoja.innerHTML = `
-      <div class="hoja-sello" aria-hidden="true">${esc(etapa.sello)}</div>
-      ${primeroDeEtapa ? `<p class="hoja-etapa">Etapa ${etapa.n} · ${esc(etapa.titulo)}</p>` : `<p class="hoja-etapa">Etapa ${etapa.n}</p>`}
+      <div class="hoja-sello" aria-hidden="true">${esc(paso.sello)}</div>
+      <p class="hoja-etapa">${estado.paso === 0 ? "Intercambio navideño 2026" : `Paso ${estado.paso} de ${total}`}</p>
       <h2 class="hoja-titulo" tabindex="-1">${esc(paso.titulo)}</h2>
       ${paso.intro ? `<p class="hoja-intro">${esc(paso.intro)}</p>` : ""}
       <div class="hoja-cuerpo">${paso.html()}</div>
+      ${ultimo && !estado.modoOrg ? `<p class="nota-seguridad aviso-visible">${esc(AVISO_PRIVACIDAD)}</p>` : ""}
       <p class="mensaje" data-error role="alert"></p>`;
 
     // Progreso
-    const pct = Math.round((estado.paso / PASOS.length) * 100);
+    const pct = total ? Math.round((estado.paso / (total + 1)) * 100) : 0;
     $("[data-progreso]").style.width = Math.max(4, pct) + "%";
     $(".progreso-barra").setAttribute("aria-valuenow", pct);
-    $("[data-etapa-num]").textContent = `Etapa ${etapa.n} de ${ETAPAS.length}`;
-    $("[data-etapa-nombre]").textContent = etapa.titulo;
-    $("[data-etapas]").innerHTML = ETAPAS.map((e) => `<li class="${e.n < etapa.n ? "hecha" : e.n === etapa.n ? "actual" : ""}"><span>${e.n}</span></li>`).join("");
+    $("[data-etapa-num]").textContent = estado.paso === 0 ? "Bienvenida" : `Paso ${estado.paso} de ${total}`;
+    $("[data-etapa-nombre]").textContent = estado.paso === 0 ? "¡Hola! 👋" : paso.nombre;
+    $("[data-etapas]").innerHTML = total
+      ? pasos.slice(1).map((x, i) => `<li class="${i + 1 < estado.paso ? "hecha" : i + 1 === estado.paso ? "actual" : ""}"><span>${i + 1}</span></li>`).join("")
+      : "";
 
-    const ultimo = estado.paso === PASOS.length - 1;
-    $("[data-siguiente]").textContent = ultimo ? "Crear mi expediente ✦" : "Siguiente →";
+    $("[data-siguiente]").hidden = !!paso.sinSiguiente;
+    $("[data-siguiente]").textContent = ultimo ? "Guardar mi expediente 🎄" : "Siguiente →";
     $("[data-siguiente]").classList.toggle("btn-final", ultimo);
     $("[data-atras]").textContent = estado.paso === 0 ? "← Inicio" : "← Atrás";
 
@@ -339,7 +353,8 @@
   }
 
   function siguiente() {
-    const paso = PASOS[estado.paso];
+    const pasos = pasosActivos();
+    const paso = pasos[estado.paso];
     const error = paso.validar && paso.validar();
     if (error) {
       const m = $("[data-error]");
@@ -348,9 +363,8 @@
       if (primerCampo) primerCampo.focus();
       return;
     }
-    limpiarIdeas();
     guardarBorrador();
-    if (estado.paso < PASOS.length - 1) {
+    if (estado.paso < pasos.length - 1) {
       estado.paso++;
       guardarBorrador();
       pintarPaso("adelante");
@@ -368,15 +382,6 @@
     estado.paso--;
     guardarBorrador();
     pintarPaso("atras");
-  }
-
-  function limpiarIdeas() {
-    // Quita ideas vacías al salir de la lista de deseos (pero deja al menos una para editar).
-    const p = estado.perfil;
-    if (!Array.isArray(p.ideas)) p.ideas = [];
-    if (PASOS[estado.paso].titulo === "Tu lista de deseos") {
-      p.ideas = p.ideas.filter((i) => i && (String(i.nombre || "").trim() || String(i.enlace || "").trim()));
-    }
   }
 
   /* Eventos del formulario (delegados) */
@@ -489,12 +494,12 @@
         return;
       }
       if (e.target.closest("[data-agregar-idea]")) {
-        if (estado.perfil.ideas.length < MAX_IDEAS) {
-          estado.perfil.ideas.push({ nombre: "", categoria: "", prioridad: "gustaria", enlace: "" });
+        if (estado.perfil.ideas.length < 3) {
+          estado.perfil.ideas.push({ nombre: "", enlace: "" });
           guardarBorrador();
           pintarPaso("igual");
-          const inputs = $$('#hoja input[data-ruta$=".nombre"]');
-          if (inputs.length) inputs[inputs.length - 1].focus();
+          const campos = $$('#hoja input[data-ruta$=".nombre"]');
+          if (campos.length) campos[campos.length - 1].focus();
         }
         return;
       }
@@ -503,6 +508,24 @@
         estado.perfil.ideas.splice(Number(quitar.dataset.quitarIdea), 1);
         guardarBorrador();
         pintarPaso("igual");
+        return;
+      }
+      const modo = e.target.closest("[data-modo]");
+      if (modo) {
+        const actual = estado.perfil.modo;
+        // Si ya tenía "ambos" y vuelve a elegir "Ya sé qué quiero", se conserva.
+        estado.perfil.modo = modo.dataset.modo === "lista" && actual === "ambos" ? "ambos" : modo.dataset.modo;
+        estado.paso = 1;
+        guardarBorrador();
+        pintarPaso("adelante");
+        return;
+      }
+      const cambio = e.target.closest("[data-modo-cambio]");
+      if (cambio) {
+        estado.perfil.modo = cambio.dataset.modoCambio;
+        guardarBorrador();
+        pintarPaso("igual");
+        if (cambio.dataset.modoCambio === "ambos") S.aviso("¡Va! Después de tus opciones te preguntaremos tus gustos.");
       }
     });
     hoja.addEventListener("submit", (e) => e.preventDefault());
@@ -529,11 +552,22 @@
     x.palabras = (x.palabras || []).map(t);
     ["obsesiones", "deseos", "favoritos"].forEach((g) => {
       x[g] = x[g] || {};
-      Object.keys(x[g]).forEach((k) => (x[g][k] = t(x[g][k])));
+      Object.keys(x[g]).forEach((k) => (x[g][k] = Array.isArray(x[g][k]) ? x[g][k] : t(x[g][k])));
     });
-    x.ideas = (x.ideas || [])
-      .map((i) => ({ nombre: t(i.nombre), categoria: t(i.categoria), prioridad: t(i.prioridad) || "gustaria", enlace: S.urlSegura(i.enlace) || "" }))
-      .filter((i) => i.nombre);
+    const prioridades = ["encantaria", "gustaria", "gustaria"];
+    x.ideas = x.modo === "gustos" ? [] : (x.ideas || [])
+      .map((i) => ({ nombre: t(i.nombre), enlace: S.urlSegura(i.enlace) || "" }))
+      .filter((i) => i.nombre)
+      .map((i, n) => Object.assign(i, { prioridad: prioridades[n] || "gustaria" }));
+    x.notaRegalo = x.modo === "gustos" ? "" : t(x.notaRegalo);
+    if (!(x.intereses || []).includes("deportes")) delete x.favoritos.equipos;
+    if (!(x.intereses || []).includes("lectura")) delete x.favoritos.libros;
+    if (x.modo === "lista") {
+      // Si eligió solo dar opciones, no se guardan gustos a medias.
+      ["intereses", "estilos", "tiposRegalo", "restricciones", "noRecibir"].forEach((k) => (x[k] = []));
+      ["interesesOtro", "noRecibirTexto", "ultimaPista"].forEach((k) => (x[k] = ""));
+      x.favoritos = {};
+    }
     if (!x.nombre) x.nombre = x.apodo;
     if (!x.apodo) x.apodo = x.nombre.split(" ")[0];
     if (!x.avatar) x.avatar = "regalo";
@@ -625,8 +659,8 @@
       <div class="listo-cabeza">
         <span class="listo-avatar">${P.avatarSVG(m.perfil.avatar)}<span class="tp-emoji" aria-hidden="true">${esc(m.perfil.emoji)}</span></span>
         <p class="antetitulo">Expediente sellado</p>
-        <h1 class="titulo-seccion">¡Tu expediente está listo!</h1>
-        <p class="texto-guia">Ya puedes verlo en el directorio desde este teléfono.</p>
+        <h1 class="titulo-seccion">¡Feliz Navidad, ${esc(m.perfil.apodo || m.perfil.nombre)}! 🎄</h1>
+        <p class="texto-guia">Tu expediente está listo y ya aparece en el directorio de este teléfono. Gracias por ayudar a que tu amigo secreto acierte.</p>
       </div>
 
       <section class="paso-envio ${m.enviado ? "enviado" : ""}" aria-labelledby="titulo-envio">
@@ -649,6 +683,8 @@
         <h2>¿Y después del sorteo?</h2>
         <p>Cuando sepas a quién te tocó, entra a este mismo enlace, busca su nombre en el directorio y abre su expediente.</p>
       </section>
+
+      <p class="despedida">Que pases unas fiestas llenas de alegría y un muy feliz 2027. ✨</p>
 
       <div class="listo-acciones">
         <a href="#p/${esc(m.id)}" class="btn btn-secundario">Ver cómo quedó</a>
@@ -705,13 +741,20 @@
     });
   }
 
+  /** Expedientes anteriores sin "modo": se deduce de lo que contienen. */
+  function modoDe(p) {
+    if (p.modo && MODOS[p.modo]) return p.modo;
+    const tieneIdeas = (p.ideas || []).some((i) => i && i.nombre);
+    const tieneGustos = (p.intereses || []).length || Object.values(p.favoritos || {}).some(Boolean);
+    return tieneIdeas && tieneGustos ? "ambos" : tieneIdeas ? "lista" : "gustos";
+  }
+
   function cargarEnCuestionario(perfil, opciones) {
     const base = perfilVacio();
     estado.perfil = Object.assign(base, JSON.parse(JSON.stringify(perfil)));
     delete estado.perfil.ejemplo;
-    if (!estado.perfil.ideas || !estado.perfil.ideas.length) estado.perfil.ideas = [{ nombre: "", categoria: "", prioridad: "encantaria", enlace: "" }];
-    while (estado.perfil.palabras.length < 3) estado.perfil.palabras.push("");
-    estado.paso = 0;
+    estado.perfil.modo = modoDe(estado.perfil);
+    estado.paso = 1;
     estado.clave = opciones.clave || null;
     estado.edicion = true;
     estado.edicionAjena = !!opciones.ajena;
@@ -793,14 +836,19 @@
   /* Inicio                                                              */
   /* ------------------------------------------------------------------ */
   function pintarAvisos() {
+    const desfile = $("[data-desfile]");
+    if (desfile && !desfile.childElementCount) {
+      desfile.innerHTML = ["reno", "santa", "muneco", "duende", "pinguino", "galleta", "oso", "estrella"].map((id, n) => `<span style="--n:${n}">${P.avatarSVG(id)}</span>`).join("");
+    }
     $("[data-presupuesto]").textContent = `$${CFG.presupuestoMin || 300} a $${CFG.presupuestoMax || 400} MXN`;
     const borrador = S.local.leer(CLAVE_BORRADOR, null);
     const mios = misExpedientes();
     let html = "";
     if (borrador && borrador.perfil) {
-      const et = PASOS[Math.min(borrador.paso || 0, PASOS.length - 1)].etapa;
+      const total = MODOS[borrador.perfil.modo] ? MODOS[borrador.perfil.modo].length - 1 : 0;
+      const et = Math.min(borrador.paso || 0, total);
       html += `<div class="aviso-papel">
-        <p><b>${borrador.edicion ? "Estás editando un expediente." : "Tienes un expediente a medias."}</b> Vas en la etapa ${et} de ${ETAPAS.length}.</p>
+        <p><b>${borrador.edicion ? "Estás editando un expediente." : "Tienes un expediente a medias."}</b> ${et ? `Vas en el paso ${et} de ${total}.` : ""}</p>
         <div class="aviso-botones">
           <a href="#crear" class="btn btn-primario btn-chico">Continuar</a>
           <button type="button" class="btn btn-secundario btn-chico" data-descartar-borrador>${borrador.edicion ? "Descartar cambios" : "Empezar de nuevo"}</button>
@@ -854,7 +902,8 @@
     const b = S.local.leer(claveBorrador(), null);
     if (b && b.perfil) {
       estado.perfil = Object.assign(perfilVacio(), b.perfil);
-      estado.paso = Math.min(Math.max(0, b.paso || 0), PASOS.length - 1);
+      if (b.edicion || b.perfil.modo) estado.perfil.modo = b.perfil.modo || modoDe(b.perfil);
+      estado.paso = Math.max(0, b.paso || 0);
       estado.clave = b.clave || null;
       estado.edicion = !!b.edicion;
       estado.edicionAjena = !!b.ajena;

@@ -5,13 +5,13 @@
    ========================================================================= */
 window.CONFIG_SANTA = {
   // Nombre de quien recibe los expedientes.
-  nombreOrganizador: "Aaron",
+  nombreOrganizador: "Maribel",
 
   // Correo al que los participantes envían su expediente.
-  correoOrganizador: "aaron.bermejo@banxico.org.mx",
+  correoOrganizador: "maribel.ramiro@banxico.org.mx",
 
   // Cuántas personas participan (para mostrar "28 de 35 expedientes listos").
-  participantesEsperados: 31,
+  participantesEsperados: 35,
 
   // Presupuesto mostrado en la aplicación.
   presupuestoMin: 300,

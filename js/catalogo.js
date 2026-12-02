@@ -471,14 +471,6 @@
       "Departamentales y tiendas de regalo.",
       ["joyeria", "relojes", "organizadores", "viajes"], ["elegante", "minimalista"], ["util", "bonito"],
       [], ["joyero"]),
-    R("correa-reloj", "Correa de repuesto para reloj", "moda", 300, 400,
-      "Correa de piel, tela o silicón compatible con su reloj o smartwatch (verifica el modelo).",
-      "Estuche para reloj.",
-      "Relojerías y tiendas en línea.",
-      ["relojes", "accesorios", "tecnologia"], ["elegante", "deportivo", "tecnologico"], ["util"],
-      ["no-accesorios"], ["correa", "reloj"]),
-
-    // ——— Juegos de mesa ———
     R("juego-cartas", "Juego de cartas rápido para grupos", "juegos", 300, 400,
       "Un juego de cartas de partidas cortas para reuniones familiares o con amigos.",
       "Juego de mesa cooperativo pequeño.",
@@ -530,13 +522,7 @@
       "Catálogo o libro de la exposición.",
       "Museos de tu ciudad.",
       ["museos", "arte"], ["creativo", "clasico"], ["experiencia"],
-      [], ["museo"]),
-    R("taller-dia", "Taller de un día (cerámica, cocina o pintura)", "experiencias", 330, 400,
-      "Algunos talleres introductorios entran en el presupuesto; revisa precios y fechas antes de comprar.",
-      "Kit de manualidades para hacer en casa.",
-      "Estudios de arte, escuelas de cocina y talleres locales.",
-      ["manualidades", "pintura", "cocina", "arte", "reposteria"], ["creativo"], ["experiencia", "divertido"],
-      [], ["taller", "clase"])
+      [], ["museo"])
   ];
 
   const CATEGORIAS_CATALOGO = {

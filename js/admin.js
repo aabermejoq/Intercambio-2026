@@ -414,7 +414,7 @@
 
   /** Abre el cuestionario de la app (en otra pestaña) para llenar o corregir un expediente. */
   function abrirEditor(x) {
-    S.local.guardar("santa.borrador.org", x ? { perfil: x.perfil, paso: 0, clave: x.clave || "", edicion: true } : null);
+    S.local.guardar("santa.borrador.org", x ? { perfil: x.perfil, paso: 1, clave: x.clave || "", edicion: true } : null);
     if (!x) S.local.borrar("santa.borrador.org");
     window.open("./#crear-org", "_blank");
     S.aviso("Se abrió el cuestionario en otra pestaña. Al terminar, el expediente aparecerá aquí.");
@@ -423,6 +423,7 @@
   /* ------------------------------ Exportaciones ------------------------------ */
   function csv() {
     const L = (arr, g) => (arr || []).map((id) => P.etiqueta(g, id)).join("; ");
+    const F = (v, g) => (Array.isArray(v) ? L(v, g) : v || "");
     const o = (x) => x.perfil.obsesiones || {};
     const fv = (x) => x.perfil.favoritos || {};
     const d = (x) => x.perfil.deseos || {};
@@ -430,8 +431,11 @@
       ["Nombre", (x) => x.perfil.nombre], ["Apodo", (x) => x.perfil.apodo], ["Emoji", (x) => x.perfil.emoji], ["Descripción", (x) => x.perfil.frase],
       ["Tres palabras", (x) => (x.perfil.palabras || []).filter(Boolean).join(", ")], ["Personalidad", (x) => L(x.perfil.personalidad, "personalidad")],
       ["Intereses", (x) => L(x.perfil.intereses, "interes")], ["Otros intereses", (x) => x.perfil.interesesOtro],
-      ["Marcas favoritas", (x) => fv(x).marcas], ["Productos favoritos", (x) => fv(x).productos], ["Equipos", (x) => fv(x).equipos],
-      ["Prendas y accesorios", (x) => fv(x).prendas], ["Tallas", (x) => fv(x).tallas], ["Libros pendientes", (x) => fv(x).libros],
+      ["Modo", (x) => ({ lista: "Opciones de regalo", gustos: "Gustos", ambos: "Opciones y gustos" })[x.perfil.modo] || ""],
+      ["Opción 1", (x) => ((x.perfil.ideas || [])[0] || {}).nombre], ["Opción 2", (x) => ((x.perfil.ideas || [])[1] || {}).nombre], ["Opción 3", (x) => ((x.perfil.ideas || [])[2] || {}).nombre],
+      ["Detalle de las opciones", (x) => x.perfil.notaRegalo],
+      ["Equipo", (x) => F(fv(x).equipos, "equipo")],
+      ["Prendas y accesorios", (x) => F(fv(x).prendas, "prenda")], ["Libros", (x) => F(fv(x).libros, "libro")],
       ["Compra aunque no lo necesite", (x) => o(x).comprar], ["Tienda favorita", (x) => o(x).tienda], ["Tema que le emociona", (x) => o(x).tema],
       ["Producto que recomienda", (x) => o(x).recomiendas], ["Pequeño lujo", (x) => o(x).lujo], ["Le alegra el día", (x) => o(x).alegra],
       ["Estilo", (x) => L(x.perfil.estilos, "estilo")], ["Colores favoritos", (x) => L(x.perfil.coloresFav, "color")], ["Colores que no le gustan", (x) => L(x.perfil.coloresNo, "color")],

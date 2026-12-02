@@ -8,77 +8,67 @@
 
   const o = (id, label, tag) => ({ id, label, tag: tag || id });
 
+  // Cada opción tiene un ícono y las etiquetas del catálogo con las que combina.
+  const i = (id, label, icono, tags) => ({ id, label, icono, tags: tags || [id], tag: (tags || [id])[0] });
   const interesesGrupos = [
     {
-      id: "comida",
-      titulo: "Comida y bebidas",
-      icono: "☕",
+      id: "comida", titulo: "Para antojarse", icono: "🍫",
       opciones: [
-        o("cafe", "Café"), o("te", "Té"), o("chocolate", "Chocolate"), o("dulces-mx", "Dulces mexicanos"),
-        o("snacks", "Snacks y botanas", "snacks"), o("reposteria", "Repostería"), o("picante", "Comida picante"),
-        o("vino", "Vino y gastronomía"), o("gourmet", "Productos gourmet")
+        i("cafe", "Café", "☕", ["cafe", "cafeterias", "cafeteras"]), i("te", "Té", "🍵"), i("chocolate", "Chocolate", "🍫"),
+        i("dulces-mx", "Dulces mexicanos", "🍬", ["dulces-mx", "snacks"]), i("picante", "Lo picosito", "🌶️", ["picante", "gourmet"]),
+        i("vino", "Vino y mezcal", "🍷", ["vino", "gourmet"]), i("reposteria", "Hornear postres", "🧁", ["reposteria", "cocina"]),
+        i("snacks", "Botanas", "🍿")
       ]
     },
     {
-      id: "entretenimiento",
-      titulo: "Entretenimiento",
-      icono: "🎬",
+      id: "diversion", titulo: "Para divertirse", icono: "🎬",
       opciones: [
-        o("cine", "Cine"), o("series", "Series"), o("musica", "Música"), o("conciertos", "Conciertos"),
-        o("videojuegos", "Videojuegos"), o("anime", "Anime"), o("deportes", "Deportes"), o("lectura", "Lectura"),
-        o("podcasts", "Podcasts"), o("juegos", "Juegos de mesa")
+        i("cine-series", "Cine y series", "🎬", ["cine", "series"]), i("musica", "Música", "🎵", ["musica", "conciertos"]),
+        i("videojuegos", "Videojuegos", "🎮"), i("lectura", "Leer", "📚"), i("deportes", "Deportes", "⚽"),
+        i("juegos", "Juegos de mesa", "🎲"), i("anime", "Anime y cómics", "🎌", ["anime", "coleccionismo"]), i("podcasts", "Podcasts", "🎧", ["podcasts", "musica"])
       ]
     },
     {
-      id: "hobbies",
-      titulo: "Hobbies",
-      icono: "📷",
+      id: "hobbies", titulo: "En su tiempo libre", icono: "🌿",
       opciones: [
-        o("fotografia", "Fotografía"), o("hob-cocina", "Cocina", "cocina"), o("jardineria", "Jardinería"),
-        o("hob-plantas", "Plantas", "plantas"), o("ejercicio", "Ejercicio"), o("senderismo", "Senderismo"),
-        o("manualidades", "Manualidades"), o("pintura", "Pintura"), o("coleccionismo", "Coleccionismo"),
-        o("hob-viajes", "Viajes", "viajes"), o("hob-decoracion", "Decoración", "decoracion"), o("tecnologia", "Tecnología")
+        i("fotografia", "Fotografía", "📷"), i("cocina", "Cocinar", "🍳"), i("plantas", "Plantas", "🌿", ["plantas", "jardineria"]),
+        i("ejercicio", "Ejercicio", "🏃"), i("senderismo", "Salir al cerro", "🥾", ["senderismo", "aire-libre"]),
+        i("manualidades", "Arte y manualidades", "🎨", ["manualidades", "pintura", "arte"]), i("viajes", "Viajar", "✈️"),
+        i("tecnologia", "Tecnología", "💻"), i("museos", "Museos", "🖼️", ["museos", "arte"])
       ]
     },
     {
-      id: "cuidado",
-      titulo: "Cuidado personal",
-      icono: "🧴",
+      id: "cuidado", titulo: "Para consentirse", icono: "🛁",
       opciones: [
-        o("skincare", "Skincare"), o("perfumes", "Perfumes"), o("maquillaje", "Maquillaje"),
-        o("cabello", "Cuidado del cabello"), o("velas", "Velas aromáticas"), o("bano", "Baño y relajación")
+        i("skincare", "Skincare", "🧴"), i("maquillaje", "Maquillaje", "💄"), i("perfumes", "Perfumes", "🌸"),
+        i("velas", "Velas y aromas", "🕯️"), i("bano", "Spa en casa", "🛁"), i("cabello", "Cuidado del cabello", "💇")
       ]
     },
     {
-      id: "estilo-acc",
-      titulo: "Estilo y accesorios",
-      icono: "👜",
+      id: "casa", titulo: "Para su casa y su escritorio", icono: "🏠",
       opciones: [
-        o("ropa", "Ropa"), o("joyeria", "Joyería"), o("relojes", "Relojes"), o("bolsas", "Bolsas"),
-        o("carteras", "Carteras"), o("accesorios", "Accesorios"), o("papeleria", "Papelería"),
-        o("escritorio", "Artículos para escritorio")
-      ]
-    },
-    {
-      id: "hogar",
-      titulo: "Hogar",
-      icono: "🏡",
-      opciones: [
-        o("hog-decoracion", "Decoración", "decoracion"), o("tazas", "Tazas"), o("termos", "Termos"),
-        o("cafeteras", "Cafeteras"), o("hog-cocina", "Cocina", "cocina"), o("iluminacion", "Iluminación"),
-        o("hog-plantas", "Plantas", "plantas"), o("organizadores", "Organizadores")
-      ]
-    },
-    {
-      id: "cultura",
-      titulo: "Cultura y experiencias",
-      icono: "🎟️",
-      opciones: [
-        o("museos", "Museos"), o("restaurantes", "Restaurantes"), o("cafeterias", "Cafeterías"),
-        o("cul-viajes", "Viajes", "viajes"), o("cul-libros", "Libros", "lectura"), o("arte", "Arte"),
-        o("cul-musica-vivo", "Música en vivo", "conciertos"), o("aire-libre", "Actividades al aire libre")
+        i("decoracion", "Decoración", "🏠", ["decoracion", "iluminacion"]), i("tazas", "Tazas y termos", "🫖", ["tazas", "termos"]),
+        i("papeleria", "Papelería", "📓", ["papeleria", "escritorio"]), i("organizadores", "Organizar todo", "🗂️", ["organizadores", "escritorio"]),
+        i("accesorios", "Bolsas y carteras", "👜", ["accesorios", "bolsas", "carteras"]), i("joyeria", "Joyería sencilla", "💍", ["joyeria"])
       ]
     }
+  ];
+
+  const prendas = [
+    i("playeras", "Playeras", "👕"), i("pijamas", "Pijamas", "😴"), i("calcetines", "Calcetines divertidos", "🧦"),
+    i("bufandas", "Bufandas y gorros", "🧣"), i("gorras", "Gorras", "🧢"), i("bolsas", "Bolsas de tela", "👜"), i("aretes", "Aretes y pulseras", "💍")
+  ];
+  const equipos = [
+    i("america", "América", ""), i("chivas", "Chivas", ""), i("cruz-azul", "Cruz Azul", ""), i("pumas", "Pumas", ""),
+    i("tigres", "Tigres", ""), i("rayados", "Rayados", ""), i("toluca", "Toluca", ""), i("atlas", "Atlas", ""),
+    i("leon", "León", ""), i("santos", "Santos", ""), i("pachuca", "Pachuca", ""), i("seleccion", "Selección Mexicana", "🇲🇽"),
+    i("diablos", "Diablos Rojos", "⚾"), i("sultanes", "Sultanes", "⚾"), i("real-madrid", "Real Madrid", ""), i("barcelona", "Barcelona", ""),
+    i("nfl", "Un equipo de la NFL", "🏈"), i("f1", "Fórmula 1", "🏎️")
+  ];
+  const generosLibro = [
+    i("novela", "Novela", "📖"), i("misterio", "Misterio y thriller", "🔍"), i("fantasia", "Fantasía", "🐉"), i("scifi", "Ciencia ficción", "🚀"),
+    i("romance", "Romance", "💕"), i("historia", "Historia", "🏛️"), i("desarrollo", "Desarrollo personal", "🌱"), i("comic", "Cómic y manga", "💥"),
+    i("cocina-libro", "Cocina", "🍲"), i("biografias", "Biografías", "👤"), i("poesia", "Poesía", "🪶")
   ];
 
   const personalidad = [
@@ -91,16 +81,16 @@
   // Ilustraciones simples en SVG para las tarjetas de estilo.
   const S = (c) => `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">${c}</svg>`;
   const estilos = [
-    { id: "minimalista", label: "Minimalista", desc: "Poco, pero bien hecho", svg: S('<rect x="14" y="14" width="36" height="36" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><line x1="22" y1="44" x2="42" y2="44" stroke="currentColor" stroke-width="3"/>') },
-    { id: "elegante", label: "Elegante", desc: "Detalles finos y sobrios", svg: S('<path d="M32 8 L44 28 L32 56 L20 28 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 28 H44" stroke="currentColor" stroke-width="3"/>') },
-    { id: "clasico", label: "Clásico", desc: "Lo que nunca pasa de moda", svg: S('<rect x="12" y="18" width="40" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 22 L32 36 L52 22" fill="none" stroke="currentColor" stroke-width="3"/>') },
-    { id: "colorido", label: "Colorido", desc: "Mientras más color, mejor", svg: S('<circle cx="24" cy="26" r="11" fill="currentColor" opacity=".9"/><circle cx="40" cy="26" r="11" fill="currentColor" opacity=".55"/><circle cx="32" cy="40" r="11" fill="currentColor" opacity=".3"/>') },
-    { id: "vintage", label: "Vintage", desc: "Con historia y encanto", svg: S('<circle cx="32" cy="34" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 34 V24 M32 34 L39 38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="28" y="10" width="8" height="6" rx="1" fill="currentColor"/>') },
-    { id: "deportivo", label: "Deportivo", desc: "Práctico y con movimiento", svg: S('<circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 32 H50 M32 14 C24 22 24 42 32 50 M32 14 C40 22 40 42 32 50" fill="none" stroke="currentColor" stroke-width="2.5"/>') },
-    { id: "tecnologico", label: "Tecnológico", desc: "Gadgets y funciones útiles", svg: S('<rect x="20" y="10" width="24" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="47" r="2.5" fill="currentColor"/><path d="M26 20 H38 M26 27 H38 M26 34 H34" stroke="currentColor" stroke-width="2.5"/>') },
-    { id: "creativo", label: "Creativo", desc: "Original y hecho con ideas", svg: S('<path d="M18 46 L40 16 L48 22 L26 52 L16 54 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M36 21 L44 27" stroke="currentColor" stroke-width="3"/>') },
-    { id: "natural", label: "Natural", desc: "Plantas, madera y texturas", svg: S('<path d="M32 54 V26" stroke="currentColor" stroke-width="3"/><path d="M32 34 C18 34 14 22 14 14 C26 14 32 22 32 34 Z M32 28 C44 28 50 18 50 10 C38 10 32 18 32 28 Z" fill="none" stroke="currentColor" stroke-width="3"/>') },
-    { id: "acogedor", label: "Acogedor", desc: "Calientito y de casa", svg: S('<path d="M16 26 H44 V40 C44 48 38 52 30 52 C22 52 16 48 16 40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M44 30 C52 30 52 40 44 40" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 18 C24 14 28 14 28 10 M32 18 C32 14 36 14 36 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>') }
+    { id: "minimalista", icono: "⚪", label: "Minimalista", desc: "Poco, pero bien hecho", svg: S('<rect x="14" y="14" width="36" height="36" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><line x1="22" y1="44" x2="42" y2="44" stroke="currentColor" stroke-width="3"/>') },
+    { id: "elegante", icono: "🎩", label: "Elegante", desc: "Detalles finos y sobrios", svg: S('<path d="M32 8 L44 28 L32 56 L20 28 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 28 H44" stroke="currentColor" stroke-width="3"/>') },
+    { id: "clasico", icono: "🕰️", label: "Clásico", desc: "Lo que nunca pasa de moda", svg: S('<rect x="12" y="18" width="40" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 22 L32 36 L52 22" fill="none" stroke="currentColor" stroke-width="3"/>') },
+    { id: "colorido", icono: "🌈", label: "Colorido", desc: "Mientras más color, mejor", svg: S('<circle cx="24" cy="26" r="11" fill="currentColor" opacity=".9"/><circle cx="40" cy="26" r="11" fill="currentColor" opacity=".55"/><circle cx="32" cy="40" r="11" fill="currentColor" opacity=".3"/>') },
+    { id: "vintage", icono: "📻", label: "Vintage", desc: "Con historia y encanto", svg: S('<circle cx="32" cy="34" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 34 V24 M32 34 L39 38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="28" y="10" width="8" height="6" rx="1" fill="currentColor"/>') },
+    { id: "deportivo", icono: "🏅", label: "Deportivo", desc: "Práctico y con movimiento", svg: S('<circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 32 H50 M32 14 C24 22 24 42 32 50 M32 14 C40 22 40 42 32 50" fill="none" stroke="currentColor" stroke-width="2.5"/>') },
+    { id: "tecnologico", icono: "🔌", label: "Tecnológico", desc: "Gadgets y funciones útiles", svg: S('<rect x="20" y="10" width="24" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="47" r="2.5" fill="currentColor"/><path d="M26 20 H38 M26 27 H38 M26 34 H34" stroke="currentColor" stroke-width="2.5"/>') },
+    { id: "creativo", icono: "🎨", label: "Creativo", desc: "Original y hecho con ideas", svg: S('<path d="M18 46 L40 16 L48 22 L26 52 L16 54 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M36 21 L44 27" stroke="currentColor" stroke-width="3"/>') },
+    { id: "natural", icono: "🍃", label: "Natural", desc: "Plantas, madera y texturas", svg: S('<path d="M32 54 V26" stroke="currentColor" stroke-width="3"/><path d="M32 34 C18 34 14 22 14 14 C26 14 32 22 32 34 Z M32 28 C44 28 50 18 50 10 C38 10 32 18 32 28 Z" fill="none" stroke="currentColor" stroke-width="3"/>') },
+    { id: "acogedor", icono: "🧶", label: "Acogedor", desc: "Calientito y de casa", svg: S('<path d="M16 26 H44 V40 C44 48 38 52 30 52 C22 52 16 48 16 40 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M44 30 C52 30 52 40 44 40" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 18 C24 14 28 14 28 10 M32 18 C32 14 36 14 36 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>') }
   ];
 
   const colores = [
@@ -117,7 +107,7 @@
   ];
 
   const tiposRegalo = [
-    o("util", "Útil"), o("divertido", "Divertido"), o("bonito", "Bonito"), o("sentimental", "Sentimental"), o("experiencia", "Una experiencia")
+    i("util", "Útil", "🛠️"), i("divertido", "Divertido", "😄"), i("bonito", "Bonito", "✨"), i("sentimental", "Sentimental", "💌"), i("experiencia", "Una experiencia", "🎟️")
   ];
   const formato = [o("uno", "Un solo regalo"), o("varios", "Varios detalles pequeños"), o("igual", "Me da igual")];
   const sorpresas = [o("si", "¡Me encantan!"), o("lista", "Prefiero algo de mi lista"), o("ambas", "Un poco de ambas")];
@@ -129,18 +119,18 @@
   ];
 
   const restricciones = [
-    o("sin-cafeina", "No tomo café ni cafeína"), o("sin-alcohol", "No tomo alcohol"),
-    o("sin-nueces", "Alergia a nueces o cacahuate"), o("sin-gluten", "Sin gluten"), o("sin-lacteos", "Sin lácteos"),
-    o("vegano", "Vegano o vegetariano"), o("sin-azucar", "Sin azúcar"),
-    o("sin-fragancias", "Piel sensible o alergia a fragancias"), o("sin-plantas", "No puedo tener plantas"),
-    o("sin-comida", "Prefiero no recibir comida")
+    i("sin-cafeina", "Café o cafeína", "☕"), i("sin-alcohol", "Alcohol", "🍷"),
+    i("sin-nueces", "Nueces o cacahuate (alergia)", "🥜"), i("sin-gluten", "Gluten", "🌾"), i("sin-lacteos", "Lácteos", "🥛"),
+    i("vegano", "Productos de origen animal", "🌱"), i("sin-azucar", "Azúcar", "🍬"),
+    i("sin-fragancias", "Fragancias (piel sensible)", "🌸"), i("sin-plantas", "Plantas", "🪴"),
+    i("sin-comida", "Comida en general", "🍽️")
   ];
 
   const noRecibir = [
-    o("no-tazas", "Tazas o termos"), o("no-ropa", "Ropa"), o("no-velas", "Velas o difusores"), o("no-dulces", "Dulces"),
-    o("no-decoracion", "Adornos y decoración"), o("no-cosmeticos", "Maquillaje, perfumes o cremas"),
-    o("no-peluches", "Peluches"), o("no-libros", "Libros"), o("no-accesorios", "Joyería o accesorios"),
-    o("no-tarjetas", "Tarjetas de regalo")
+    i("no-tazas", "Tazas o termos", "🫖"), i("no-ropa", "Ropa", "👕"), i("no-velas", "Velas o difusores", "🕯️"), i("no-dulces", "Dulces", "🍬"),
+    i("no-decoracion", "Adornos", "🏠"), i("no-cosmeticos", "Maquillaje o cremas", "💄"),
+    i("no-peluches", "Peluches", "🧸"), i("no-libros", "Libros", "📚"), i("no-accesorios", "Joyería o accesorios", "💍"),
+    i("no-tarjetas", "Tarjetas de regalo", "💳")
   ];
 
   const categoriasRegalo = [
@@ -190,6 +180,9 @@
   const indexar = (lista, grupo) => lista.forEach((x) => (mapa[grupo + ":" + x.id] = x));
   interesesGrupos.forEach((g) => indexar(g.opciones, "interes"));
   indexar(personalidad, "personalidad");
+  indexar(prendas, "prenda");
+  indexar(equipos, "equipo");
+  indexar(generosLibro, "libro");
   indexar(estilos, "estilo");
   indexar(colores, "color");
   indexar(tiposRegalo, "tipo");
@@ -212,9 +205,13 @@
     const x = mapa["interes:" + id];
     return x ? x.tag : id;
   }
+  function tagsDeInteres(id) {
+    const x = mapa["interes:" + id];
+    return x ? x.tags || [x.tag] : [id];
+  }
 
   window.Preguntas = {
     interesesGrupos, personalidad, estilos, colores, tiposRegalo, formato, sorpresas, aromas,
-    restricciones, noRecibir, categoriasRegalo, prioridades, avatares, avatarSVG, emojis, etiqueta, grupoDeInteres, tagDeInteres, mapa
+    restricciones, noRecibir, categoriasRegalo, prioridades, prendas, equipos, generosLibro, tagsDeInteres, avatares, avatarSVG, emojis, etiqueta, grupoDeInteres, tagDeInteres, mapa
   };
 })();

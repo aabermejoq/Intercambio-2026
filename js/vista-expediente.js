@@ -14,11 +14,16 @@
 
   function chips(ids, grupo, clase) {
     const vistos = new Set();
-    return ids
-      .map((id) => P.etiqueta(grupo, id))
-      .filter((l) => (vistos.has(l) ? false : vistos.add(l)))
-      .map((l) => `<span class="ficha-chip ${clase || ""}">${esc(l)}</span>`)
+    return lista(ids)
+      .map((id) => ({ l: P.etiqueta(grupo, id), ic: (P.mapa[grupo + ":" + id] || {}).icono || "" }))
+      .filter((x) => (vistos.has(x.l) ? false : vistos.add(x.l)))
+      .map((x) => `<span class="ficha-chip ${clase || ""}">${x.ic ? `<span aria-hidden="true">${x.ic}</span> ` : ""}${esc(x.l)}</span>`)
       .join("");
+  }
+  /** Favoritos: listas de opciones (versión actual) o texto libre (expedientes anteriores). */
+  function fav(v, grupo) {
+    if (Array.isArray(v)) return v.length ? `<div class="chips-linea">${chips(v, grupo)}</div>` : "";
+    return v && String(v).trim() ? `<p class="exp-texto">${esc(v)}</p>` : "";
   }
 
   function seccion(titulo, contenido, clase) {
@@ -51,13 +56,17 @@
     extra = extra || {};
     const intereses = [...new Set(lista(p.intereses).map((id) => P.etiqueta("interes", id)))].slice(0, 4);
     const palabras = lista(p.palabras).filter((x) => x && x.trim());
-    const desc = p.frase || (palabras.length ? palabras.join(" · ") : "");
+    const top = [...new Set(lista(p.intereses).map((id) => P.etiqueta("interes", id).toLowerCase()))].slice(0, 3);
+    const desc = p.frase || (palabras.length ? palabras.join(" · ") : top.length ? "Le encanta: " + window.Sugerencias.unir(top) : "");
+    const nIdeas = lista(p.ideas).filter((i) => i && i.nombre).length;
+    const etiquetaModo = nIdeas ? `🎁 Dejó ${nIdeas === 1 ? "una opción" : nIdeas + " opciones"} de regalo` : "✨ Quiere que lo sorprendan";
     return `<a class="tarjeta-persona" href="#p/${esc(p.id)}" data-nombre="${esc(S.sinAcentos([p.apodo, p.nombre, ...intereses].join(" ")))}">
       ${extra.insignia ? `<span class="insignia-persona">${esc(extra.insignia)}</span>` : ""}
       <span class="tp-avatar">${P.avatarSVG(p.avatar)}<span class="tp-emoji" aria-hidden="true">${esc(p.emoji || "🎁")}</span></span>
       <span class="tp-nombre">${esc(p.apodo || p.nombre || "Participante")}</span>
       ${p.nombre && p.apodo && p.nombre !== p.apodo ? `<span class="tp-real">${esc(p.nombre)}</span>` : ""}
       ${desc ? `<span class="tp-desc">${esc(desc)}</span>` : ""}
+      <span class="tp-modo">${esc(etiquetaModo)}</span>
       ${intereses.length ? `<span class="tp-intereses">${intereses.map((i) => `<span>${esc(i)}</span>`).join("")}</span>` : ""}
       <span class="tp-ver">Ver su expediente →</span>
     </a>`;
@@ -71,27 +80,32 @@
     const comida = enGrupo("comida");
     const hobbies = enGrupo("hobbies");
     const principales = intereses.filter((id) => !comida.includes(id) && !hobbies.includes(id));
-    const fav = p.favoritos || {};
+    const fv = p.favoritos || {};
     const deseos = p.deseos || {};
     const obs = p.obsesiones || {};
     const pistas = window.Sugerencias.pistasClave(p);
     const apodo = p.apodo || p.nombre || "Participante";
 
     const ideas = lista(p.ideas).filter((i) => i && i.nombre);
-    const wishlist = ideas.length
-      ? `<ul class="wishlist">${ideas
-          .map((i) => {
-            const url = i.enlace ? S.urlSegura(i.enlace) : null;
-            const pr = P.mapa["prioridad:" + i.prioridad];
-            return `<li class="etiqueta-regalo prioridad-${esc(i.prioridad || "gustaria")}">
-              <span class="etiqueta-hoyo" aria-hidden="true"></span>
-              <strong>${esc(i.nombre)}</strong>
-              <span class="etiqueta-meta">${pr ? `<span class="estrellas" aria-hidden="true">${pr.corto}</span> ${esc(pr.label)}` : ""}${i.categoria ? ` · ${esc(P.etiqueta("categoria", i.categoria))}` : ""}</span>
-              ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow" class="enlace-ref">Ver referencia ↗</a>` : ""}
-            </li>`;
-          })
-          .join("")}</ul>`
+    const soloLista = p.modo === "lista" || (!p.modo && ideas.length && !intereses.length);
+    const opcionesRegalo = ideas.length
+      ? `<section class="opciones-regalo" aria-labelledby="titulo-opciones">
+          <p class="pistas-antetitulo">${soloLista ? "Ya sabe qué quiere" : "Lo que más le gustaría"}</p>
+          <h3 id="titulo-opciones">${ideas.length > 1 ? "Sus opciones de regalo" : "Su regalo ideal"}</h3>
+          <ol class="opciones-lista">${ideas
+            .map((i, n) => {
+              const url = i.enlace ? S.urlSegura(i.enlace) : null;
+              return `<li class="opcion-regalo"><span class="opcion-num" aria-hidden="true">${n + 1}</span><div>
+                <strong>${esc(i.nombre)}</strong>${n === 0 && ideas.length > 1 ? '<span class="opcion-fav">La que más le gustaría</span>' : ""}
+                ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer nofollow" class="enlace-ref">Ver referencia ↗</a>` : ""}
+              </div></li>`;
+            })
+            .join("")}</ol>
+          ${p.notaRegalo ? `<p class="opciones-nota"><b>Detalle:</b> ${esc(p.notaRegalo)}</p>` : ""}
+          <p class="opciones-pie">${ideas.length > 1 ? "Elige la que prefieras" : "Ese es su regalo ideal"}, de $${S.CFG.presupuestoMin || 300} a $${S.CFG.presupuestoMax || 400}.</p>
+        </section>`
       : "";
+    const wishlist = "";
     const deseosQA = qa([
       ["Lleva tiempo queriendo comprar", deseos.tiempo],
       ["Le sería especialmente útil", deseos.util],
@@ -152,7 +166,9 @@
           </div>
         </header>
 
-        ${pistas.length ? `
+        <p class="saludo-regalo">🎄 Gracias por regalarle a <b>${esc(apodo)}</b>. ¡Que tengas una feliz Navidad!</p>
+        ${opcionesRegalo}
+        ${pistas.length && !soloLista ? `
         <section class="pistas-clave" aria-labelledby="titulo-pistas">
           <p class="pistas-antetitulo">Resumen para quien le regala</p>
           <h3 id="titulo-pistas">Pistas para encontrar el regalo perfecto</h3>
@@ -164,18 +180,18 @@
         <div class="exp-rejilla">
           ${seccion("Lo que le gusta", leGusta, "exp-ancho")}
           ${seccion("Lo que no le gusta", noGusta, "exp-alerta")}
-          ${seccion("Sus marcas favoritas", texto(fav.marcas))}
-          ${seccion("Sus equipos deportivos", texto(fav.equipos))}
+          ${seccion("Sus marcas favoritas", fav(fv.marcas))}
+          ${seccion("Sus equipos", fav(fv.equipos, "equipo"))}
           ${seccion("Sus hobbies", hobbies.length ? `<div class="chips-linea">${chips(hobbies, "interes")}</div>` : "")}
-          ${seccion("Prendas y accesorios favoritos", texto(fav.prendas) + (fav.tallas ? `<p><strong>Tallas:</strong> ${esc(fav.tallas)}</p>` : ""))}
-          ${seccion("Sus libros pendientes", texto(fav.libros))}
-          ${seccion("Sus productos favoritos", texto(fav.productos))}
-          ${seccion("Su lista de deseos", wishlist + deseosQA, "exp-ancho")}
+          ${seccion("Prendas y accesorios que le gustan", fav(fv.prendas, "prenda") + (fv.tallas ? `<p><strong>Tallas:</strong> ${esc(fv.tallas)}</p>` : ""))}
+          ${seccion("Libros que le gustan", fav(fv.libros, "libro"))}
+          ${seccion("Sus productos favoritos", fav(fv.productos))}
+          ${seccion("Algo que lleva tiempo queriendo", deseosQA, "exp-ancho")}
           ${seccion("Preferencias y restricciones", preferencias, "exp-ancho")}
           ${seccion("Sus pequeñas obsesiones", obsesiones, "exp-ancho")}
         </div>
       </div>
-      ${opciones.sinSugerencias ? "" : `<section class="ideas" aria-labelledby="titulo-ideas" data-ideas></section>`}
+      ${opciones.sinSugerencias || soloLista ? "" : `<section class="ideas" aria-labelledby="titulo-ideas" data-ideas></section>`}
     </article>`;
   }
 
