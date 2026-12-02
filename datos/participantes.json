@@ -1,8 +1,42 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-02T23:16:40.325Z",
+ "actualizado": "2026-12-02T23:20:12.124Z",
  "participantes": [
+  {
+   "v": 2,
+   "id": "dfcrmkd897",
+   "nombre": "Aaron",
+   "apodo": "Aaron",
+   "avatar": "santa",
+   "emoji": "🎄",
+   "intereses": [
+    "cafe",
+    "dulces-mx",
+    "vino",
+    "lectura",
+    "deportes",
+    "tecnologia"
+   ],
+   "favoritos": {
+    "prendas": [
+     "playeras"
+    ],
+    "libros": [
+     "historia"
+    ]
+   },
+   "estilos": [
+    "minimalista"
+   ],
+   "modo": "gustos",
+   "tiposRegalo": [
+    "util"
+   ],
+   "creado": "2026-12-02T23:19:47.117Z",
+   "actualizado": "2026-12-02T23:19:47.117Z",
+   "completado": true
+  },
   {
    "v": 2,
    "id": "e7mjh95adm",
