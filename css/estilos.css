@@ -697,3 +697,5 @@ body[data-vista="crear"] .pie { padding-bottom: 110px; }
 
 @media (max-width: 560px) { .exp-con-avatar .exp-depto { padding-right: 0; } }
 @media (max-width: 560px) { .inicio { padding-top: 64px; } .aviso-papel { gap: 8px 12px; } .aviso-papel p { flex: 1 1 180px; } }
+.ayuda-envio { font-size: 14px; color: var(--tinta-suave); margin: 12px 0 0 !important; }
+.correo-destino { word-break: break-all; color: var(--pino); }
