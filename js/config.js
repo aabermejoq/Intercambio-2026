@@ -8,7 +8,7 @@ window.CONFIG_SANTA = {
   nombreOrganizador: "Aaron",
 
   // Correo al que los participantes envían su expediente.
-  correoOrganizador: "maaron.bermejo@banxico.org.mx",
+  correoOrganizador: "aaron.bermejo@banxico.org.mx",
 
   // Cuántas personas participan (para mostrar "28 de 35 expedientes listos").
   participantesEsperados: 35,
