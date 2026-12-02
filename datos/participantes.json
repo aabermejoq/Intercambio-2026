@@ -1,63 +1,148 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-02T19:11:25.720Z",
+ "actualizado": "2026-12-01T12:00:00.000Z",
  "participantes": [
   {
    "v": 2,
-   "id": "qew8pznt9r",
-   "nombre": "Aaron",
-   "apodo": "Aaron",
+   "creado": "2026-12-01T12:00:00.000Z",
+   "actualizado": "2026-12-01T12:00:00.000Z",
+   "completado": true,
+   "ejemplo": true,
+   "id": "ejemplocoque",
+   "nombre": "Jorge",
+   "apodo": "Coque",
    "avatar": "reno",
-   "emoji": "🎁",
-   "frase": "le voy al america, colecciono pines",
-   "intereses": [
-    "cafe",
-    "dulces-mx",
-    "snacks",
-    "vino",
-    "cine",
-    "podcasts",
-    "deportes",
-    "juegos",
-    "tecnologia",
-    "perfumes",
-    "accesorios",
-    "termos",
-    "restaurantes",
-    "cafeterias"
-   ],
-   "favoritos": {
-    "equipos": "america",
-    "productos": "lotus",
-    "prendas": "corbatas",
-    "libros": "cualquiera de historia de mexico"
-   },
-   "estilos": [
-    "minimalista"
-   ],
-   "coloresFav": [
-    "azul"
-   ],
+   "emoji": "🎮",
+   "modo": "lista",
    "ideas": [
     {
-     "nombre": "termo para mate",
+     "nombre": "Audífonos inalámbricos con estuche de carga",
+     "enlace": "",
      "prioridad": "encantaria"
     },
     {
-     "nombre": "pisacorbatas",
+     "nombre": "Una batería portátil para el celular",
+     "enlace": "",
      "prioridad": "gustaria"
     }
    ],
-   "tiposRegalo": [
-    "util"
+   "notaRegalo": "Los audífonos, de preferencia en negro."
+  },
+  {
+   "v": 2,
+   "creado": "2026-12-01T12:00:00.000Z",
+   "actualizado": "2026-12-01T12:00:00.000Z",
+   "completado": true,
+   "ejemplo": true,
+   "id": "ejemplolu",
+   "nombre": "Lucía",
+   "apodo": "Lu",
+   "avatar": "estrella",
+   "emoji": "🧘",
+   "modo": "gustos",
+   "intereses": [
+    "te",
+    "skincare",
+    "bano",
+    "ejercicio",
+    "viajes",
+    "organizadores",
+    "fotografia",
+    "deportes"
    ],
-   "formato": "varios",
-   "sorpresas": "si",
-   "ultimaPista": "lo que sea esta bien, me encantan las sorpresas!!!",
-   "creado": "2026-12-02T19:08:18.705Z",
-   "actualizado": "2026-12-02T19:08:18.705Z",
-   "completado": true
+   "tiposRegalo": [
+    "util",
+    "experiencia"
+   ],
+   "estilos": [
+    "minimalista",
+    "elegante"
+   ],
+   "favoritos": {
+    "prendas": [
+     "bolsas",
+     "calcetines"
+    ],
+    "equipos": "Diablos Rojos del México"
+   },
+   "restricciones": [
+    "sin-fragancias",
+    "sin-cafeina",
+    "vegano"
+   ],
+   "noRecibir": [
+    "no-dulces"
+   ]
+  },
+  {
+   "v": 2,
+   "creado": "2026-12-01T12:00:00.000Z",
+   "actualizado": "2026-12-01T12:00:00.000Z",
+   "completado": true,
+   "ejemplo": true,
+   "id": "ejemplomari",
+   "nombre": "Mariana",
+   "apodo": "Mari",
+   "avatar": "chocolate",
+   "emoji": "☕",
+   "modo": "ambos",
+   "ideas": [
+    {
+     "nombre": "Una libreta de pasta dura con hojas punteadas",
+     "enlace": "",
+     "prioridad": "encantaria"
+    },
+    {
+     "nombre": "Una novela de misterio de autora mexicana",
+     "enlace": "",
+     "prioridad": "gustaria"
+    },
+    {
+     "nombre": "Una suculenta en maceta de barro",
+     "enlace": "",
+     "prioridad": "gustaria"
+    }
+   ],
+   "intereses": [
+    "cafe",
+    "chocolate",
+    "lectura",
+    "podcasts",
+    "plantas",
+    "manualidades",
+    "velas",
+    "papeleria",
+    "decoracion",
+    "museos"
+   ],
+   "tiposRegalo": [
+    "util",
+    "bonito"
+   ],
+   "estilos": [
+    "acogedor",
+    "natural",
+    "vintage"
+   ],
+   "favoritos": {
+    "prendas": [
+     "bufandas",
+     "aretes",
+     "pijamas"
+    ],
+    "libros": [
+     "misterio",
+     "novela"
+    ]
+   },
+   "restricciones": [
+    "sin-alcohol"
+   ],
+   "noRecibir": [
+    "no-ropa",
+    "no-tazas"
+   ]
   }
  ]
 }

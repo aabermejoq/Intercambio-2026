@@ -6,139 +6,6 @@
     {
       "perfil": {
         "v": 2,
-        "intereses": [
-          "cafe",
-          "chocolate",
-          "lectura",
-          "podcasts",
-          "hob-plantas",
-          "manualidades",
-          "velas",
-          "papeleria",
-          "escritorio",
-          "hog-decoracion",
-          "cafeterias",
-          "museos"
-        ],
-        "favoritos": {
-          "marcas": "Café Punta del Cielo, Moleskine, Pilot",
-          "productos": "Las plumas Pilot G2 y las velas de vainilla",
-          "equipos": "",
-          "prendas": "Suéteres holgados, aretes pequeños de plata",
-          "tallas": "",
-          "libros": "«Los años» de Annie Ernaux y cualquier novela de Agatha Christie"
-        },
-        "estilos": [
-          "acogedor",
-          "natural",
-          "vintage"
-        ],
-        "coloresFav": [
-          "verde-olivo",
-          "terracota",
-          "beige"
-        ],
-        "deseos": {
-          "tiempo": "Una lámpara para leer en la cama"
-        },
-        "ideas": [
-          {
-            "nombre": "Una libreta de pasta dura con hojas punteadas",
-            "categoria": "",
-            "prioridad": "encantaria",
-            "enlace": ""
-          },
-          {
-            "nombre": "Una suculenta en maceta de barro",
-            "categoria": "",
-            "prioridad": "sorpresa",
-            "enlace": ""
-          }
-        ],
-        "tiposRegalo": [
-          "util",
-          "bonito"
-        ],
-        "formato": "varios",
-        "sorpresas": "ambas",
-        "restricciones": [
-          "sin-alcohol"
-        ],
-        "noRecibir": [
-          "no-ropa"
-        ],
-        "noRecibirTexto": "Nada de tazas, ya tengo demasiadas.",
-        "ultimaPista": "Piensa en una tarde lluviosa, una cobija y algo que me acompañe mientras leo.",
-        "creado": "2026-12-01T12:00:00.000Z",
-        "actualizado": "2026-12-01T12:00:00.000Z",
-        "completado": true,
-        "id": "ejemplomari",
-        "nombre": "Mariana",
-        "apodo": "Mari",
-        "avatar": "chocolate",
-        "emoji": "☕",
-        "frase": "Café, novelas de misterio y planes tranquilos."
-      },
-      "clave": "",
-      "recibido": "2026-12-01T12:00:00.000Z"
-    },
-    {
-      "perfil": {
-        "v": 2,
-        "intereses": [
-          "videojuegos",
-          "anime",
-          "tecnologia",
-          "picante",
-          "snacks",
-          "deportes",
-          "series",
-          "musica"
-        ],
-        "favoritos": {
-          "marcas": "Nintendo, Adidas",
-          "productos": "Las papas enchiladas y los audífonos con cancelación",
-          "equipos": "Pumas y los Diablos Rojos",
-          "prendas": "Gorras y sudaderas",
-          "tallas": "Sudadera L",
-          "libros": ""
-        },
-        "estilos": [
-          "tecnologico",
-          "deportivo"
-        ],
-        "coloresFav": [
-          "negro",
-          "azul",
-          "rojo"
-        ],
-        "deseos": {
-          "tiempo": "Unos audífonos inalámbricos"
-        },
-        "ideas": [
-          {
-            "nombre": "Audífonos inalámbricos",
-            "categoria": "",
-            "prioridad": "encantaria",
-            "enlace": ""
-          }
-        ],
-        "tiposRegalo": [
-          "divertido",
-          "util"
-        ],
-        "formato": "uno",
-        "sorpresas": "si",
-        "restricciones": [
-          "sin-nueces"
-        ],
-        "noRecibir": [
-          "no-velas",
-          "no-cosmeticos",
-          "no-decoracion"
-        ],
-        "noRecibirTexto": "Alergia al cacahuate",
-        "ultimaPista": "Algo que use todos los días en el camión.",
         "creado": "2026-12-01T12:00:00.000Z",
         "actualizado": "2026-12-01T12:00:00.000Z",
         "completado": true,
@@ -147,7 +14,20 @@
         "apodo": "Coque",
         "avatar": "reno",
         "emoji": "🎮",
-        "frase": "Gamer de corazón y fan de las salsas picosas."
+        "modo": "lista",
+        "ideas": [
+          {
+            "nombre": "Audífonos inalámbricos con estuche de carga",
+            "enlace": "",
+            "prioridad": "encantaria"
+          },
+          {
+            "nombre": "Una batería portátil para el celular",
+            "enlace": "",
+            "prioridad": "gustaria"
+          }
+        ],
+        "notaRegalo": "Los audífonos, de preferencia en negro."
       },
       "clave": "",
       "recibido": "2026-12-01T12:00:00.000Z"
@@ -155,64 +35,6 @@
     {
       "perfil": {
         "v": 2,
-        "intereses": [
-          "te",
-          "skincare",
-          "bano",
-          "maquillaje",
-          "ejercicio",
-          "hob-viajes",
-          "organizadores",
-          "fotografia"
-        ],
-        "favoritos": {
-          "marcas": "Decathlon, The Ordinary",
-          "productos": "El protector solar sin aroma",
-          "prendas": "Ropa deportiva y bolsas pequeñas",
-          "libros": ""
-        },
-        "estilos": [
-          "minimalista",
-          "elegante"
-        ],
-        "coloresFav": [
-          "blanco",
-          "beige",
-          "pastel"
-        ],
-        "deseos": {
-          "tiempo": "Organizadores para la maleta"
-        },
-        "ideas": [
-          {
-            "nombre": "Organizadores de maleta",
-            "categoria": "",
-            "prioridad": "encantaria",
-            "enlace": ""
-          },
-          {
-            "nombre": "Un tapete de yoga",
-            "categoria": "",
-            "prioridad": "gustaria",
-            "enlace": ""
-          }
-        ],
-        "tiposRegalo": [
-          "util",
-          "experiencia"
-        ],
-        "formato": "igual",
-        "sorpresas": "lista",
-        "restricciones": [
-          "sin-fragancias",
-          "sin-cafeina",
-          "vegano"
-        ],
-        "noRecibir": [
-          "no-dulces"
-        ],
-        "noRecibirTexto": "",
-        "ultimaPista": "Me encanta todo lo que me ayude a viajar ligera.",
         "creado": "2026-12-01T12:00:00.000Z",
         "actualizado": "2026-12-01T12:00:00.000Z",
         "completado": true,
@@ -221,7 +43,112 @@
         "apodo": "Lu",
         "avatar": "estrella",
         "emoji": "🧘",
-        "frase": "Viajera, ordenada y amante del yoga."
+        "modo": "gustos",
+        "intereses": [
+          "te",
+          "skincare",
+          "bano",
+          "ejercicio",
+          "viajes",
+          "organizadores",
+          "fotografia",
+          "deportes"
+        ],
+        "tiposRegalo": [
+          "util",
+          "experiencia"
+        ],
+        "estilos": [
+          "minimalista",
+          "elegante"
+        ],
+        "favoritos": {
+          "prendas": [
+            "bolsas",
+            "calcetines"
+          ],
+          "equipos": "Diablos Rojos del México"
+        },
+        "restricciones": [
+          "sin-fragancias",
+          "sin-cafeina",
+          "vegano"
+        ],
+        "noRecibir": [
+          "no-dulces"
+        ]
+      },
+      "clave": "",
+      "recibido": "2026-12-01T12:00:00.000Z"
+    },
+    {
+      "perfil": {
+        "v": 2,
+        "creado": "2026-12-01T12:00:00.000Z",
+        "actualizado": "2026-12-01T12:00:00.000Z",
+        "completado": true,
+        "id": "ejemplomari",
+        "nombre": "Mariana",
+        "apodo": "Mari",
+        "avatar": "chocolate",
+        "emoji": "☕",
+        "modo": "ambos",
+        "ideas": [
+          {
+            "nombre": "Una libreta de pasta dura con hojas punteadas",
+            "enlace": "",
+            "prioridad": "encantaria"
+          },
+          {
+            "nombre": "Una novela de misterio de autora mexicana",
+            "enlace": "",
+            "prioridad": "gustaria"
+          },
+          {
+            "nombre": "Una suculenta en maceta de barro",
+            "enlace": "",
+            "prioridad": "gustaria"
+          }
+        ],
+        "intereses": [
+          "cafe",
+          "chocolate",
+          "lectura",
+          "podcasts",
+          "plantas",
+          "manualidades",
+          "velas",
+          "papeleria",
+          "decoracion",
+          "museos"
+        ],
+        "tiposRegalo": [
+          "util",
+          "bonito"
+        ],
+        "estilos": [
+          "acogedor",
+          "natural",
+          "vintage"
+        ],
+        "favoritos": {
+          "prendas": [
+            "bufandas",
+            "aretes",
+            "pijamas"
+          ],
+          "libros": [
+            "misterio",
+            "novela"
+          ]
+        },
+        "restricciones": [
+          "sin-alcohol"
+        ],
+        "noRecibir": [
+          "no-ropa",
+          "no-tazas"
+        ]
       },
       "clave": "",
       "recibido": "2026-12-01T12:00:00.000Z"
