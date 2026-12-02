@@ -5,13 +5,13 @@
    ========================================================================= */
 window.CONFIG_SANTA = {
   // Nombre que verán los participantes ("Envíale tu expediente a ...").
-  nombreOrganizador: "Santa (el organizador)",
+  nombreOrganizador: "Maribel",
 
   // Fecha del intercambio, solo informativa. Déjala vacía ("") para no mostrarla.
-  fechaIntercambio: "Viernes 19 de diciembre",
+  fechaIntercambio: "Viernes 18 de diciembre",
 
   // Cuántas personas participan (para mostrar "28 de 35 expedientes listos").
-  participantesEsperados: 35,
+  participantesEsperados: 31,
 
   // Presupuesto mostrado en la aplicación.
   presupuestoMin: 300,
