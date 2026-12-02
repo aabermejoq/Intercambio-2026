@@ -83,18 +83,41 @@
     const ds = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
     return await new Response(ds).text();
   }
-  async function crearPaquete(perfil, clave) {
-    const { tipo, bytes } = await comprimir(JSON.stringify({ p: perfil, k: clave || "" }));
-    return "EXPSANTA" + (tipo === "1" ? "3" : "2") + "." + aB64(bytes);
+  /** Quita campos vacíos para que el mensaje sea lo más corto posible. */
+  function compactar(v) {
+    if (Array.isArray(v)) {
+      const a = v.map(compactar).filter((x) => x !== undefined);
+      return a.length ? a : undefined;
+    }
+    if (v && typeof v === "object") {
+      const o = {};
+      Object.keys(v).forEach((k) => {
+        const c = compactar(v[k]);
+        if (c !== undefined) o[k] = c;
+      });
+      return Object.keys(o).length ? o : undefined;
+    }
+    if (v === "" || v == null) return undefined;
+    return v;
   }
-  /** Extrae todos los expedientes que encuentre en un texto (mensajes de WhatsApp pegados, archivos, etc.). */
+  /**
+   * Mensaje para el organizador. Se parte en renglones cortos para que ningún
+   * programa de correo lo corte, y termina en ".FIN".
+   */
+  async function crearPaquete(perfil, clave) {
+    const { tipo, bytes } = await comprimir(JSON.stringify({ p: compactar(perfil), k: clave || "" }));
+    const cuerpo = aB64(bytes).match(/.{1,64}/g).join("\n");
+    return "EXPSANTA" + (tipo === "1" ? "3" : "2") + "." + cuerpo + ".FIN";
+  }
+  /** Extrae todos los expedientes que encuentre en un texto (correos pegados, archivos, etc.). */
   async function leerPaquetes(texto) {
     const resultado = { validos: [], errores: 0 };
-    const re = /EXPSANTA([23])\.([A-Za-z0-9_-]+)/g;
+    const re = /EXPSANTA([23])\.([A-Za-z0-9_\-\s>]+?)\.FIN/g;
     let m;
-    while ((m = re.exec(texto))) {
+    while ((m = re.exec(String(texto)))) {
       try {
-        const obj = JSON.parse(await descomprimir(m[1] === "3" ? "1" : "0", deB64(m[2])));
+        const datos = m[2].replace(/[\s>]/g, "");
+        const obj = JSON.parse(await descomprimir(m[1] === "3" ? "1" : "0", deB64(datos)));
         if (!obj.p || typeof obj.p !== "object" || !obj.p.id) throw new Error("x");
         resultado.validos.push({ perfil: obj.p, clave: obj.k || "" });
       } catch (e) {

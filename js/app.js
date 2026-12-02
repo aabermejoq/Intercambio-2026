@@ -1,6 +1,6 @@
 /* =========================================================================
    APLICACIÓN DE PARTICIPANTES
-   Directorio · Cuestionario de 7 etapas · Expedientes · Ideas de regalo
+   Directorio · Cuestionario de 5 etapas · Expedientes · Ideas de regalo
    ========================================================================= */
 (function () {
   "use strict";
@@ -17,7 +17,7 @@
   const CLAVE_BANDEJA = "santa.bandeja";
   const AVISO_PRIVACIDAD = "Este expediente será visible para todas las personas que participan en el intercambio. Comparte únicamente información que te sientas cómodo compartiendo.";
   const CLAVE_MIOS = "santa.mios";
-  const MAX_IDEAS = 5;
+  const MAX_IDEAS = 3;
 
   /* ------------------------------------------------------------------ */
   /* Perfil y utilidades de rutas                                        */
@@ -134,24 +134,23 @@
   /* ------------------------------------------------------------------ */
   const ETAPAS = [
     { n: 1, titulo: "¿Quién eres?", tema: "ficha", sello: "Ficha de identificación" },
-    { n: 2, titulo: "Tus gustos e intereses", tema: "inventario", sello: "Inventario de gustos" },
+    { n: 2, titulo: "Tus gustos", tema: "inventario", sello: "Inventario de gustos" },
     { n: 3, titulo: "Tus favoritos", tema: "cuaderno", sello: "Notas de campo" },
-    { n: 4, titulo: "Tu estilo", tema: "catalogo", sello: "Catálogo de estilo" },
-    { n: 5, titulo: "¿Qué te gustaría recibir?", tema: "etiquetas", sello: "Lista de deseos" },
-    { n: 6, titulo: "Las pistas definitivas", tema: "telegrama", sello: "Telegrama urgente" },
-    { n: 7, titulo: "La última pista", tema: "carta", sello: "Carta sellada" }
+    { n: 4, titulo: "Tu regalo ideal", tema: "etiquetas", sello: "Lista de deseos" },
+    { n: 5, titulo: "Últimas pistas", tema: "carta", sello: "Carta sellada" }
   ];
 
   const PASOS = [
     {
       etapa: 1,
-      titulo: "Primero, preséntate",
+      titulo: "Preséntate",
       intro: "Así te encontrarán en el directorio. Solo tu nombre, sin apellidos.",
       html: () => `
         <div class="ficha-foto" aria-hidden="true">${estado.perfil.avatar ? P.avatarSVG(estado.perfil.avatar) : "<span>?</span>"}</div>
         <div class="ficha-campos">
-          ${campoTexto("nombre", "¿Cómo te llamas?", { placeholder: "Ej. Mariana", max: 40, ayuda: "Solo tu nombre (y, si hay dos personas con el mismo nombre, la inicial de tu apellido)." })}
+          ${campoTexto("nombre", "¿Cómo te llamas?", { placeholder: "Ej. Mariana", max: 40, ayuda: "Si hay alguien con tu mismo nombre, agrega la inicial de tu apellido." })}
           ${campoTexto("apodo", "¿Cómo te gusta que te digan?", { opcional: true, placeholder: "Ej. Mari", max: 30 })}
+          ${campoTexto("frase", "Descríbete en una frase", { opcional: true, placeholder: "Ej. Fan del café, los gatos y las series de misterio", max: 90 })}
         </div>`,
       validar: () => {
         const p = estado.perfil;
@@ -162,7 +161,7 @@
     {
       etapa: 1,
       titulo: "Elige tu personaje navideño",
-      intro: "Será tu foto en el directorio. Después, elige un emoji que te represente.",
+      intro: "Será tu foto en el directorio. Abajo puedes elegir un emoji.",
       html: () => {
         const v = estado.perfil.avatar;
         return `<div class="avatares-rejilla" role="radiogroup" aria-label="Personaje navideño">
@@ -177,80 +176,32 @@
       }
     },
     {
-      etapa: 1,
-      titulo: "Preséntate en una frase",
-      intro: "Es lo que verán en tu tarjeta del directorio.",
-      html: () => `
-        ${campoTexto("frase", "Una breve descripción de ti", { placeholder: "Ej. Fan del café, los gatos y las series de misterio", max: 90 })}
-        <p class="etiqueta-campo">¿Qué tres palabras te describen mejor?</p>
-        <div class="tres-campos">
-          ${[0, 1, 2].map((i) => campoTexto("palabras." + i, `Palabra ${i + 1}`, { max: 24, placeholder: ["Ej. curiosa", "Ej. cafetero", "Ej. risueña"][i] })).join("")}
-        </div>`
-    },
-    {
-      etapa: 1,
-      titulo: "¿Cómo describirías tu personalidad?",
-      intro: "Elige lo que más se parezca a ti (las que quieras).",
-      html: () => chipsMulti("personalidad", P.personalidad, { etiqueta: "Rasgos de personalidad" })
-    },
-    {
       etapa: 2,
-      titulo: "¿Qué disfrutas?",
+      titulo: "¿Qué te gusta?",
       intro: "Toca todo lo que te guste. Mientras más elijas, mejores pistas.",
-      html: () => grupoIntereses("comida") + grupoIntereses("entretenimiento") + otroInteres()
+      html: () => grupoIntereses("comida") + grupoIntereses("entretenimiento") + grupoIntereses("hobbies")
     },
     {
       etapa: 2,
-      titulo: "¿En qué se te va el tiempo libre?",
-      intro: "Hobbies y cuidado personal.",
-      html: () => grupoIntereses("hobbies") + grupoIntereses("cuidado") + otroInteres()
-    },
-    {
-      etapa: 2,
-      titulo: "Tus cosas, tu casa y tus planes",
+      titulo: "¿Qué más disfrutas?",
       intro: "Lo último de esta etapa.",
-      html: () => grupoIntereses("estilo-acc") + grupoIntereses("hogar") + grupoIntereses("cultura") + otroInteres()
+      html: () => grupoIntereses("cuidado") + grupoIntereses("estilo-acc") + grupoIntereses("hogar") + grupoIntereses("cultura") + otroInteres()
     },
     {
       etapa: 3,
       titulo: "Tus favoritos",
-      intro: "Lo que más ayuda a quien te va a regalar. Puedes dejar en blanco lo que no aplique.",
+      intro: "Lo que más ayuda a quien te va a regalar. Deja en blanco lo que no aplique.",
       html: () => `
-        ${campoArea("favoritos.marcas", "¿Cuáles son tus marcas favoritas?", { placeholder: "Ej. de ropa, café, cosméticos, tenis…" })}
-        ${campoArea("favoritos.productos", "¿Qué productos te encantan?", { placeholder: "Ej. un shampoo, unas galletas, una pluma…" })}
-        ${campoTexto("favoritos.equipos", "¿Le vas a algún equipo?", { opcional: true, placeholder: "Ej. Pumas, Chivas, Diablos Rojos, Lakers…", max: 120 })}`
+        ${campoTexto("favoritos.marcas", "Marcas favoritas", { placeholder: "Ej. de ropa, café, cosméticos, tenis…", max: 160 })}
+        ${campoTexto("favoritos.productos", "Productos que te encantan", { placeholder: "Ej. un shampoo, unas galletas, una pluma…", max: 160 })}
+        ${campoTexto("favoritos.equipos", "Equipo al que le vas", { placeholder: "Ej. Pumas, Chivas, Diablos Rojos…", max: 120 })}
+        ${campoTexto("favoritos.prendas", "Prendas y accesorios que te gusta usar", { placeholder: "Ej. sudaderas, gorras, aretes pequeños…", max: 160 })}
+        ${campoTexto("favoritos.libros", "Libros que tienes pendientes", { placeholder: "Títulos o autores", max: 160 })}`
     },
     {
       etapa: 3,
-      titulo: "Tu clóset y tu librero",
-      intro: "Para acertar con ropa, accesorios o libros.",
-      html: () => `
-        ${campoArea("favoritos.prendas", "¿Qué prendas y accesorios te gusta usar?", { placeholder: "Ej. sudaderas, gorras, aretes pequeños, calcetines divertidos…" })}
-        ${campoTexto("favoritos.tallas", "Tus tallas (solo si te gustaría recibir ropa)", { opcional: true, placeholder: "Ej. playera M, calcetín 25", max: 80 })}
-        ${campoArea("favoritos.libros", "¿Qué libros tienes pendientes por leer?", { placeholder: "Títulos o autores que quieres leer" })}`
-    },
-    {
-      etapa: 3,
-      titulo: "Confiesa tus pequeñas obsesiones",
-      intro: "Responde lo que se te ocurra; puedes saltarte las que quieras.",
-      html: () => `
-        ${campoArea("obsesiones.comprar", "¿Qué cosa te encanta comprar aunque no la necesites?", { placeholder: "Ej. libretas, tenis, velas…" })}
-        ${campoArea("obsesiones.tienda", "¿Qué tienda podrías recorrer durante horas?", { placeholder: "Ej. una librería, el súper, un vivero…" })}
-        ${campoArea("obsesiones.tema", "¿Qué tema te emociona demasiado?", { placeholder: "Ej. la Fórmula 1, el true crime, los dinosaurios…" })}`
-    },
-    {
-      etapa: 3,
-      titulo: "Unas cuantas más…",
-      intro: "Ya casi terminas esta etapa.",
-      html: () => `
-        ${campoArea("obsesiones.recomiendas", "¿Qué producto recomiendas siempre?", { placeholder: "Eso que le recomiendas a todo mundo" })}
-        ${campoArea("obsesiones.lujo", "¿Cuál es tu pequeño lujo?", { placeholder: "Ej. un buen café, una mascarilla, flores frescas…" })}
-        ${campoArea("obsesiones.alegra", "¿Qué cosa te alegra un día complicado?", { placeholder: "Ej. unos tacos, una serie, un chocolate…" })}`
-    },
-    {
-      etapa: 4,
       titulo: "¿Cuál es tu estilo?",
-      intro: "Puedes elegir más de uno.",
+      intro: "Elige los que quieras y tus colores favoritos.",
       html: () => {
         const sel = new Set(estado.perfil.estilos);
         return `<div class="estilos-rejilla" role="group" aria-label="Estilos">
@@ -263,91 +214,61 @@
               </button>`
             )
             .join("")}
-        </div>`;
+        </div>
+        <fieldset class="grupo-chips"><legend>Colores que me encantan</legend>${chipsMulti("coloresFav", P.colores, { swatch: true, clase: "chips-color", etiqueta: "Colores favoritos" })}</fieldset>`;
       }
     },
     {
       etapa: 4,
-      titulo: "Hablemos de colores",
-      intro: "Toca tus favoritos y los que prefieres evitar.",
-      html: () => `
-        <fieldset class="grupo-chips"><legend>Colores que me encantan</legend>${chipsMulti("coloresFav", P.colores, { swatch: true, clase: "chips-color", etiqueta: "Colores favoritos" })}</fieldset>
-        <fieldset class="grupo-chips grupo-no"><legend>Colores que no me gustan</legend>${chipsMulti("coloresNo", P.colores, { swatch: true, clase: "chips-color chips-no", etiqueta: "Colores que no le gustan" })}</fieldset>`
-    },
-    {
-      etapa: 5,
-      titulo: "Pensemos en tu regalo",
-      intro: "No necesitas tener nada concreto en mente; con una idea general basta.",
-      html: () => `
-        ${campoArea("deseos.tiempo", "¿Hay algo que llevas tiempo queriendo comprar?", { placeholder: "Ej. unos audífonos, un buen termo, un libro…" })}
-        ${campoArea("deseos.util", "¿Qué objeto te sería especialmente útil?", { placeholder: "Ej. un organizador para mi escritorio" })}
-        ${campoArea("deseos.nunca", "¿Qué cosa nunca te comprarías, pero te encantaría recibir?", { placeholder: "Ese gustito que te da pena comprarte" })}`
-    },
-    {
-      etapa: 5,
       titulo: "Tu lista de deseos",
-      intro: "Hasta cinco ideas. Es opcional: si no se te ocurre nada, sigue adelante.",
+      intro: "Opcional: si no se te ocurre nada concreto, sigue adelante.",
       html: () => {
-        const ideas = estado.perfil.ideas.length ? estado.perfil.ideas : [];
-        return `<ul class="ideas-editor">
+        const ideas = estado.perfil.ideas || [];
+        return `
+        ${campoArea("deseos.tiempo", "¿Hay algo que llevas tiempo queriendo comprar?", { placeholder: "Ej. unos audífonos, un buen termo, un libro…" })}
+        <ul class="ideas-editor">
           ${ideas
             .map(
               (it, i) => `<li class="idea-editor">
                 <div class="idea-editor-cabeza"><span class="etiqueta-hoyo" aria-hidden="true"></span><b>Idea ${i + 1}</b>
                   <button type="button" class="btn-texto btn-quitar" data-quitar-idea="${i}" aria-label="Quitar la idea ${i + 1}">Quitar</button></div>
-                ${campoTexto(`ideas.${i}.nombre`, "¿Qué te gustaría?", { placeholder: "Ej. una taza bonita para el café", max: 120 })}
-                <div class="campo">
-                  <label for="c-ideas-${i}-categoria">Categoría <span class="opcional">(opcional)</span></label>
-                  <select id="c-ideas-${i}-categoria" data-ruta="ideas.${i}.categoria">
-                    <option value="">Elige una categoría</option>
-                    ${P.categoriasRegalo.map((c) => `<option value="${c.id}" ${it.categoria === c.id ? "selected" : ""}>${esc(c.label)}</option>`).join("")}
-                  </select>
-                </div>
+                ${campoTexto(`ideas.${i}.nombre`, "¿Qué te gustaría recibir?", { placeholder: "Ej. una taza bonita para el café", max: 120 })}
                 <div class="campo"><span class="etiqueta-campo">¿Qué tanto lo quieres?</span>${chipsUno(`ideas.${i}.prioridad`, P.prioridades, { clase: "chips-prioridad", etiqueta: "Prioridad" })}</div>
                 ${campoTexto(`ideas.${i}.enlace`, "Enlace de referencia", { opcional: true, tipo: "url", inputmode: "url", placeholder: "https://…", max: 400 })}
               </li>`
             )
             .join("")}
         </ul>
-        ${ideas.length < MAX_IDEAS ? `<button type="button" class="btn btn-secundario btn-ancho" data-agregar-idea>＋ Agregar ${ideas.length ? "otra idea" : "una idea"}</button>` : `<p class="ayuda centrado">Llegaste al máximo de cinco ideas.</p>`}`;
+        ${ideas.length < MAX_IDEAS ? `<button type="button" class="btn btn-secundario btn-ancho" data-agregar-idea>＋ Agregar ${ideas.length ? "otra idea" : "una idea"}</button>` : ""}`;
       }
     },
     {
-      etapa: 6,
+      etapa: 4,
       titulo: "¿Qué tipo de regalo prefieres?",
       intro: "Tres preguntas rápidas.",
       html: () => `
         <fieldset class="grupo-chips"><legend>Prefiero algo…</legend>${chipsMulti("tiposRegalo", P.tiposRegalo, { etiqueta: "Tipo de regalo" })}</fieldset>
-        <fieldset class="grupo-chips"><legend>¿Prefieres un solo regalo o varios detalles pequeños?</legend>${chipsUno("formato", P.formato, { etiqueta: "Formato" })}</fieldset>
+        <fieldset class="grupo-chips"><legend>¿Un solo regalo o varios detalles pequeños?</legend>${chipsUno("formato", P.formato, { etiqueta: "Formato" })}</fieldset>
         <fieldset class="grupo-chips"><legend>¿Te gustan las sorpresas?</legend>${chipsUno("sorpresas", P.sorpresas, { etiqueta: "Sorpresas" })}</fieldset>`
     },
     {
-      etapa: 6,
-      titulo: "Aromas y cuidados",
-      intro: "Esta información es opcional y solo sirve para orientar el regalo.",
-      html: () => `
-        <fieldset class="grupo-chips"><legend>¿Qué aromas te gustan?</legend>${chipsMulti("aromas", P.aromas.map((a) => (a.id === "sin-aroma" ? Object.assign({ exclusivo: true }, a) : a)), { etiqueta: "Aromas" })}</fieldset>
-        <fieldset class="grupo-chips"><legend>¿Hay algo que no puedas consumir o utilizar? <span class="opcional">(opcional)</span></legend>${chipsMulti("restricciones", P.restricciones, { clase: "chips-no", etiqueta: "Restricciones" })}</fieldset>
-        ${campoTexto("restriccionesTexto", "Alergias u otras restricciones", { opcional: true, placeholder: "Ej. alergia al látex, no como cerdo…", max: 160 })}`
-    },
-    {
-      etapa: 6,
+      etapa: 5,
       titulo: "Lo que definitivamente NO",
-      intro: "Para que nadie se equivoque.",
+      intro: "Para que nadie se equivoque. Todo es opcional.",
       html: () => `
+        <fieldset class="grupo-chips"><legend>No puedo consumir o usar…</legend>${chipsMulti("restricciones", P.restricciones, { clase: "chips-no", etiqueta: "Restricciones" })}</fieldset>
         <fieldset class="grupo-chips"><legend>No me gustaría recibir…</legend>${chipsMulti("noRecibir", P.noRecibir, { clase: "chips-no", etiqueta: "No quiere recibir" })}</fieldset>
-        ${campoArea("noRecibirTexto", "¿Algo más que definitivamente NO te gustaría recibir?", { placeholder: "Ej. nada de peluches ni gorras" })}
-        ${campoArea("yaTengo", "¿Hay algo que ya tengas y no quieras repetir?", { placeholder: "Ej. ya tengo muchos termos y libretas" })}`
+        ${campoArea("noRecibirTexto", "¿Algo más que debamos evitar?", { placeholder: "Ej. alergias, cosas que ya tienes de sobra, nada de peluches…" })}`
     },
     {
-      etapa: 7,
+      etapa: 5,
       titulo: "La última pista",
       intro: "",
       html: () => `
         <div class="carta">
           <p class="carta-saludo">Querido amigo secreto:</p>
           <label for="c-ultimaPista" class="carta-pregunta">Si pudieras darle una pista a tu amigo secreto sin decirle exactamente qué quieres, ¿qué le dirías?</label>
-          <textarea id="c-ultimaPista" class="letra-mano" data-ruta="ultimaPista" rows="5" maxlength="400" placeholder="Escribe aquí tu pista…">${esc(valor("ultimaPista"))}</textarea>
+          <textarea id="c-ultimaPista" class="letra-mano" data-ruta="ultimaPista" rows="4" maxlength="400" placeholder="Escribe aquí tu pista…">${esc(valor("ultimaPista"))}</textarea>
           <p class="carta-firma">Con cariño, <b>${esc(estado.perfil.apodo || estado.perfil.nombre || "yo")}</b></p>
           <p class="nota-seguridad aviso-visible">${esc(AVISO_PRIVACIDAD)}</p>
           <span class="sello-cera grande" aria-hidden="true">S</span>
@@ -679,7 +600,16 @@
   /* Pantalla final                                                      */
   /* ------------------------------------------------------------------ */
   function mensajeParaOrganizador(m) {
-    return `🎅 Hola, ${CFG.nombreOrganizador || "organizador"}. Este es mi expediente para el directorio del intercambio (${m.perfil.apodo || m.perfil.nombre}).\n\n${m.paquete}`;
+    return `Hola, ${CFG.nombreOrganizador || ""}. Este es mi expediente para el directorio del intercambio navideño (${m.perfil.apodo || m.perfil.nombre}).\n\n${m.paquete}\n`;
+  }
+  function enlaceCorreo(m) {
+    const correo = CFG.correoOrganizador || "";
+    const asunto = "Mi expediente navideño - " + (m.perfil.apodo || m.perfil.nombre);
+    const completo = `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensajeParaOrganizador(m))}`;
+    // Algunos programas de correo no aceptan enlaces muy largos: en ese caso el mensaje se pega (ya va copiado).
+    if (completo.length <= 1900) return { url: completo, largo: false };
+    const breve = "Hola. Este es mi expediente para el intercambio navideño.\n\n(Pega aquí el mensaje que se copió al tocar el botón: Ctrl + V, o mantén presionado y elige Pegar)\n";
+    return { url: `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(breve)}`, largo: true };
   }
 
   function mostrarListo() {
@@ -691,8 +621,6 @@
     }
     estado.listoId = m.id;
     const org = esc(CFG.nombreOrganizador || "el organizador");
-    const puedeCompartir = typeof navigator.share === "function";
-    const wa = (CFG.whatsappOrganizador || "").replace(/\D/g, "");
     $("[data-listo]").innerHTML = `
       <div class="listo-cabeza">
         <span class="listo-avatar">${P.avatarSVG(m.perfil.avatar)}<span class="tp-emoji" aria-hidden="true">${esc(m.perfil.emoji)}</span></span>
@@ -704,23 +632,22 @@
       <section class="paso-envio ${m.enviado ? "enviado" : ""}" aria-labelledby="titulo-envio">
         <span class="paso-envio-num" aria-hidden="true">${m.enviado ? "✓" : "!"}</span>
         <div>
-          <h2 id="titulo-envio">${m.enviado ? "Listo, ya se lo enviaste" : "Último paso: envíaselo a " + org}</h2>
+          <h2 id="titulo-envio">${m.enviado ? "Listo, ya lo enviaste" : "Último paso: envíalo por correo"}</h2>
           <p>${m.enviado
-            ? `${org} lo agregará al directorio para que todos lo vean. Si cambias tus respuestas, vuelve a enviárselo.`
-            : `Para que aparezca en el directorio de todos, ${org} necesita recibirlo. Toca un botón y mándaselo.`}</p>
+            ? `${org} lo agregará al directorio para que todos lo vean. Si cambias tus respuestas, vuelve a enviarlo.`
+            : `Para que aparezca en el directorio de todos, envíalo a <b class="correo-destino">${esc(CFG.correoOrganizador || "")}</b>. Al tocar el botón se abrirá tu correo con el mensaje listo; solo presiona «Enviar».`}</p>
           <div class="botones-envio">
-            ${wa ? `<a class="btn btn-primario" data-enviar="whatsapp" href="https://wa.me/${wa}?text=${encodeURIComponent(mensajeParaOrganizador(m))}" target="_blank" rel="noopener">Enviar por WhatsApp</a>` : ""}
-            ${puedeCompartir ? `<button type="button" class="btn ${wa ? "btn-secundario" : "btn-primario"}" data-enviar="compartir">Compartir con ${org}</button>` : ""}
-            <button type="button" class="btn ${wa || puedeCompartir ? "btn-secundario" : "btn-primario"}" data-enviar="copiar">Copiar mensaje</button>
-            <button type="button" class="btn btn-secundario" data-enviar="archivo">Descargar archivo</button>
+            ${CFG.correoOrganizador ? `<a class="btn btn-primario" data-enviar="correo" href="${esc(enlaceCorreo(m).url)}">✉ Enviar por correo</a>` : ""}
+            <button type="button" class="btn btn-secundario" data-enviar="copiar">Copiar mensaje</button>
+            <button type="button" class="btn btn-secundario" data-enviar="archivo">Descargar como archivo</button>
           </div>
+          <p class="ayuda-envio">¿No se abrió tu correo? Toca «Copiar mensaje», abre tu correo, pégalo en un mensaje nuevo para <b>${esc(CFG.correoOrganizador || "")}</b> y envíalo. También puedes descargarlo como archivo y adjuntarlo.</p>
         </div>
       </section>
 
       <section class="como-consultar">
         <h2>¿Y después del sorteo?</h2>
         <p>Cuando sepas a quién te tocó, entra a este mismo enlace, busca su nombre en el directorio y abre su expediente.</p>
-        ${CFG.fechaIntercambio ? `<p class="fecha-intercambio">El intercambio es el <b>${esc(CFG.fechaIntercambio)}</b>.</p>` : ""}
       </section>
 
       <div class="listo-acciones">
@@ -752,26 +679,23 @@
         const tipo = env.dataset.enviar;
         const texto = mensajeParaOrganizador(m);
         const org = CFG.nombreOrganizador || "el organizador";
-        if (tipo === "whatsapp") return marcarEnviado(m.id);
-        if (tipo === "compartir") {
-          try {
-            await navigator.share({ title: "Mi expediente navideño", text: texto });
-            marcarEnviado(m.id);
-          } catch (err) {
-            if (err && err.name !== "AbortError") S.aviso("No se pudo abrir el menú de compartir. Usa «Copiar mensaje».", "error");
-          }
-          return;
+        if (tipo === "correo") {
+          // Se copia el mensaje por si el programa de correo no lo recibe completo.
+          S.copiarTexto(texto);
+          if (enlaceCorreo(m).largo) S.aviso("Mensaje copiado. Pégalo en el correo que se abrió y envíalo.");
+          marcarEnviado(m.id);
+          return; // el enlace abre el correo
         }
         if (tipo === "copiar") {
           const ok = await S.copiarTexto(texto);
-          S.aviso(ok ? "Mensaje copiado. Pégalo en un chat con " + org + "." : "No se pudo copiar. Usa «Descargar archivo».", ok ? "" : "error");
+          S.aviso(ok ? "Mensaje copiado. Pégalo en un correo para " + (CFG.correoOrganizador || org) + "." : "No se pudo copiar. Usa «Descargar como archivo».", ok ? "" : "error");
           if (ok) marcarEnviado(m.id);
           return;
         }
         if (tipo === "archivo") {
           const nombre = "expediente-" + S.sinAcentos(m.perfil.apodo || m.perfil.nombre || "participante").replace(/[^a-z0-9]+/g, "-") + ".txt";
           S.descargar(nombre, texto);
-          S.aviso("Archivo descargado. Envíaselo a " + org + ".");
+          S.aviso("Archivo descargado. Adjúntalo en un correo para " + (CFG.correoOrganizador || org) + ".");
           marcarEnviado(m.id);
         }
         return;
@@ -870,18 +794,13 @@
   /* ------------------------------------------------------------------ */
   function pintarAvisos() {
     $("[data-presupuesto]").textContent = `$${CFG.presupuestoMin || 300} a $${CFG.presupuestoMax || 400} MXN`;
-    const f = $("[data-fecha]");
-    if (CFG.fechaIntercambio) {
-      f.hidden = false;
-      f.innerHTML = `Intercambio: <b>${esc(CFG.fechaIntercambio)}</b>`;
-    }
     const borrador = S.local.leer(CLAVE_BORRADOR, null);
     const mios = misExpedientes();
     let html = "";
     if (borrador && borrador.perfil) {
       const et = PASOS[Math.min(borrador.paso || 0, PASOS.length - 1)].etapa;
       html += `<div class="aviso-papel">
-        <p><b>${borrador.edicion ? "Estás editando un expediente." : "Tienes un expediente a medias."}</b> Vas en la etapa ${et} de 7.</p>
+        <p><b>${borrador.edicion ? "Estás editando un expediente." : "Tienes un expediente a medias."}</b> Vas en la etapa ${et} de ${ETAPAS.length}.</p>
         <div class="aviso-botones">
           <a href="#crear" class="btn btn-primario btn-chico">Continuar</a>
           <button type="button" class="btn btn-secundario btn-chico" data-descartar-borrador>${borrador.edicion ? "Descartar cambios" : "Empezar de nuevo"}</button>

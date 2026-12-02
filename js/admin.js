@@ -242,9 +242,9 @@
 
       <section class="admin-panel">
         <h2>1. Recibir expedientes</h2>
-        <p>Pega aquí los mensajes que te mandaron (puedes pegar varios juntos, incluso un chat completo exportado) o carga los archivos que descargaron.</p>
+        <p>Copia el texto de cada correo que recibas y pégalo aquí (puedes pegar varios correos juntos). Si te mandaron un archivo adjunto .txt, usa «Cargar archivos».</p>
         <label for="paquetes" class="solo-lectores">Mensajes con expedientes</label>
-        <textarea id="paquetes" placeholder="🎅 Hola… EXPSANTA3.…"></textarea>
+        <textarea id="paquetes" placeholder="Hola… EXPSANTA3.… .FIN"></textarea>
         <div class="admin-acciones">
           <button type="button" class="btn btn-primario btn-chico" id="agregar">Agregar expedientes</button>
           <label class="btn btn-secundario btn-chico" for="archivos-paquete">Cargar archivos (.txt)</label>
@@ -350,7 +350,7 @@
     const el = $("#tabla");
     if (!el) return;
     if (!datos.participantes.length) {
-      el.innerHTML = `<p class="vacio">Todavía no hay expedientes. Cuando te envíen su mensaje, pégalo en la sección 1.</p>`;
+      el.innerHTML = `<p class="vacio">Todavía no hay expedientes. Cuando lleguen los correos, pega su texto en la sección 1.</p>`;
       return;
     }
     const f = S.sinAcentos(filtro);
