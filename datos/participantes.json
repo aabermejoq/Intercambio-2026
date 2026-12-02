@@ -1,148 +1,43 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-01T12:00:00.000Z",
+ "actualizado": "2026-12-02T22:44:48.821Z",
  "participantes": [
   {
    "v": 2,
-   "creado": "2026-12-01T12:00:00.000Z",
-   "actualizado": "2026-12-01T12:00:00.000Z",
-   "completado": true,
-   "ejemplo": true,
-   "id": "ejemplocoque",
-   "nombre": "Jorge",
-   "apodo": "Coque",
-   "avatar": "reno",
-   "emoji": "🎮",
-   "modo": "lista",
-   "ideas": [
-    {
-     "nombre": "Audífonos inalámbricos con estuche de carga",
-     "enlace": "",
-     "prioridad": "encantaria"
-    },
-    {
-     "nombre": "Una batería portátil para el celular",
-     "enlace": "",
-     "prioridad": "gustaria"
-    }
-   ],
-   "notaRegalo": "Los audífonos, de preferencia en negro."
-  },
-  {
-   "v": 2,
-   "creado": "2026-12-01T12:00:00.000Z",
-   "actualizado": "2026-12-01T12:00:00.000Z",
-   "completado": true,
-   "ejemplo": true,
-   "id": "ejemplolu",
-   "nombre": "Lucía",
-   "apodo": "Lu",
-   "avatar": "estrella",
-   "emoji": "🧘",
-   "modo": "gustos",
-   "intereses": [
-    "te",
-    "skincare",
-    "bano",
-    "ejercicio",
-    "viajes",
-    "organizadores",
-    "fotografia",
-    "deportes"
-   ],
-   "tiposRegalo": [
-    "util",
-    "experiencia"
-   ],
-   "estilos": [
-    "minimalista",
-    "elegante"
-   ],
-   "favoritos": {
-    "prendas": [
-     "bolsas",
-     "calcetines"
-    ],
-    "equipos": "Diablos Rojos del México"
-   },
-   "restricciones": [
-    "sin-fragancias",
-    "sin-cafeina",
-    "vegano"
-   ],
-   "noRecibir": [
-    "no-dulces"
-   ]
-  },
-  {
-   "v": 2,
-   "creado": "2026-12-01T12:00:00.000Z",
-   "actualizado": "2026-12-01T12:00:00.000Z",
-   "completado": true,
-   "ejemplo": true,
-   "id": "ejemplomari",
-   "nombre": "Mariana",
-   "apodo": "Mari",
-   "avatar": "chocolate",
-   "emoji": "☕",
-   "modo": "ambos",
-   "ideas": [
-    {
-     "nombre": "Una libreta de pasta dura con hojas punteadas",
-     "enlace": "",
-     "prioridad": "encantaria"
-    },
-    {
-     "nombre": "Una novela de misterio de autora mexicana",
-     "enlace": "",
-     "prioridad": "gustaria"
-    },
-    {
-     "nombre": "Una suculenta en maceta de barro",
-     "enlace": "",
-     "prioridad": "gustaria"
-    }
-   ],
+   "id": "kcmyz4uh4w",
+   "nombre": "Aaron",
+   "apodo": "Aaron",
+   "avatar": "santa",
+   "emoji": "🎄",
    "intereses": [
     "cafe",
-    "chocolate",
-    "lectura",
-    "podcasts",
-    "plantas",
-    "manualidades",
-    "velas",
-    "papeleria",
-    "decoracion",
-    "museos"
-   ],
-   "tiposRegalo": [
-    "util",
-    "bonito"
-   ],
-   "estilos": [
-    "acogedor",
-    "natural",
-    "vintage"
+    "dulces-mx",
+    "deportes",
+    "juegos",
+    "museos",
+    "tecnologia",
+    "bano"
    ],
    "favoritos": {
     "prendas": [
-     "bufandas",
-     "aretes",
-     "pijamas"
+     "playeras"
     ],
-    "libros": [
-     "misterio",
-     "novela"
-    ]
+    "equipos": "America"
    },
-   "restricciones": [
-    "sin-alcohol"
+   "estilos": [
+    "minimalista"
+   ],
+   "modo": "gustos",
+   "tiposRegalo": [
+    "util"
    ],
    "noRecibir": [
-    "no-ropa",
-    "no-tazas"
-   ]
+    "no-tarjetas"
+   ],
+   "creado": "2026-12-02T22:44:19.357Z",
+   "actualizado": "2026-12-02T22:44:19.357Z",
+   "completado": true
   }
  ]
 }
