@@ -2,7 +2,7 @@
 
 Pruebas automáticas de extremo a extremo con un navegador Chromium real (Playwright), servido igual que en GitHub Pages. Se simularon tres dispositivos: el teléfono de quien crea su expediente (que se cerró y se volvió a abrir), el teléfono de quien regala y la computadora del organizador.
 
-**Resultado: 70 de 70 pruebas aprobadas, sin errores en la consola.**
+**Resultado: 76 de 76 pruebas aprobadas, sin errores en la consola.**
 
 | | Prueba |
 |---|---|
@@ -12,15 +12,21 @@ Pruebas automáticas de extremo a extremo con un navegador Chromium real (Playwr
 | ✅ | Sin desbordamiento horizontal en teléfono |
 | ✅ | Sin enlace visible al panel |
 | ✅ | Guardado automático del avance |
+| ✅ | Cuestionario corto (10 pantallas, 5 etapas) |
 | ✅ | Valida que haya nombre |
 | ✅ | No pide apellidos, teléfono, dirección ni edad |
 | ✅ | Elegir avatar y emoji |
 | ✅ | Emoji personalizado (solo uno) |
-| ✅ | Aviso de privacidad visible en la última etapa |
+| ✅ | Máximo tres ideas |
+| ✅ | Aviso de privacidad visible en la última pantalla |
 | ✅ | Atrás conserva respuestas |
 | ✅ | Aviso de privacidad antes de guardar (texto exacto) |
 | ✅ | Cancelar el aviso regresa al cuestionario |
 | ✅ | Pantalla final sin códigos |
+| ✅ | Sin fecha de intercambio |
+| ✅ | Botón de correo a maribel.ramiro@banxico.org.mx |
+| ✅ | El correo trae el expediente completo en el cuerpo |
+| ✅ | Dirección de correo visible |
 | ✅ | Mensaje para el organizador copiado |
 | ✅ | Se marca como enviado |
 | ✅ | Su expediente aparece de inmediato en su teléfono |
@@ -94,5 +100,5 @@ python3 pruebas/pruebas_e2e.py
 ## Lo que no se pudo probar aquí
 
 - Teléfonos físicos: se usó emulación móvil de Chromium (390×844, táctil). Safari en iPhone soporta todo lo que usa la app; en versiones de iOS anteriores a la 16.4 el mensaje para el organizador sale sin comprimir (más largo) y funciona igual.
-- El menú «Compartir» del teléfono y el botón de WhatsApp abren otras apps; se probaron «Copiar mensaje» y «Descargar archivo», que generan el mismo contenido.
+- El botón «Enviar por correo» abre la app de correo del teléfono o la computadora; se verificó que el enlace va dirigido a maribel.ramiro@banxico.org.mx con el expediente completo (unos 1,000 caracteres en un perfil típico) y que el mensaje también queda copiado. Si un expediente fuera muy largo para el enlace, el correo se abre con una indicación para pegar el mensaje. No se pudo probar el envío real desde Outlook o Gmail.
 - La subida real a GitHub: se simuló reemplazando `datos/participantes.json` en el servidor, que es exactamente lo que hace subir el archivo.

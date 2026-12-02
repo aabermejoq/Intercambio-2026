@@ -8,9 +8,10 @@ Puedes copiar y pegar este texto en el grupo.
 
 **Antes del sorteo: crea tu expediente**
 1. Entra al enlace del intercambio.
-2. Toca **Crear mi expediente**, elige tu personaje navideño y contesta (unos 5 minutos; si te sales, tu avance se guarda).
-3. Al final toca el botón para **enviárselo al organizador**. Así aparecerás en el directorio de todos.
-4. ¿Quieres cambiar algo? En el inicio toca **Editar mi expediente** y vuelve a enviarlo.
+2. Toca **Crear mi expediente**, elige tu personaje navideño y contesta (unos 3 minutos; si te sales, tu avance se guarda).
+3. Al final toca **Enviar por correo**: se abre tu correo con el mensaje listo para **maribel.ramiro@banxico.org.mx**; solo presiona «Enviar». Así aparecerás en el directorio de todos.
+   - Si tu correo no se abre, toca **Copiar mensaje** y pégalo en un correo nuevo para esa dirección.
+4. ¿Quieres cambiar algo? En el inicio toca **Editar mi expediente** y vuelve a enviarlo por correo.
 
 **Después del sorteo: descubre qué regalar**
 1. Entra al mismo enlace.

@@ -16,12 +16,14 @@ La aplicación no participa en el sorteo: los papelitos son cosa tuya. 🎄
 
 ## Mensaje sugerido para el grupo
 
-> 🎄 ¡Llegó el Expediente Secreto de Santa! Entra a este enlace, toca «Crear mi expediente» y cuéntanos tus gustos (son 5 minutos): ENLACE
-> Al final, toca el botón para mandármelo y así aparecerás en el directorio. Después del sorteo, busca a quien te tocó y descubre qué le gusta. Presupuesto: $300 a $400.
+> 🎄 ¡Llegó el Expediente Secreto de Santa! Entra a este enlace, toca «Crear mi expediente» y cuéntanos tus gustos (son unos 3 minutos): ENLACE
+> Al final, toca «Enviar por correo» (llega a maribel.ramiro@banxico.org.mx) y así aparecerás en el directorio. Después del sorteo, busca a quien te tocó y descubre qué le gusta. Presupuesto: $300 a $400.
 
 ## Día a día
 
-**Recibir.** Los mensajes empiezan con 🎅 y traen un texto largo `EXPSANTA3.…`. En la sección 1 pégalos (puedes pegar muchos juntos, incluso un chat exportado de WhatsApp) y toca **Agregar expedientes**. Si te mandaron archivos `.txt`, usa **Cargar archivos**.
+**Recibir.** Los correos llegan con el asunto «Mi expediente navideño - Nombre» y traen un bloque de letras que empieza con `EXPSANTA3.` y termina con `.FIN`. Abre cada correo, selecciona todo el texto (Ctrl + A), cópialo y pégalo en la sección 1 de tu oficina. Puedes pegar varios correos juntos antes de tocar **Agregar expedientes**; no importa si el texto viene citado con «>» o partido en renglones. Si alguien te mandó un archivo `.txt` adjunto, usa **Cargar archivos**.
+
+> Truco en Outlook de escritorio: selecciona todos los correos del intercambio, ve a **Archivo → Guardar como → Solo texto (.txt)** y carga ese único archivo con **Cargar archivos**.
 - Si alguien corrige su expediente desde el mismo teléfono, se actualiza solo.
 - Si alguien lo corrige desde **otro** teléfono (con «¿Es tu expediente? Corrígelo»), el cambio aparece en **Cambios por revisar**: míralo y toca **Aceptar** o **Descartar**. Así nadie puede cambiar el expediente de otra persona sin que lo notes.
 
