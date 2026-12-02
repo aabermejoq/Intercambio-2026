@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>El Expediente Secreto de Santa · Navidad 2026</title>
   <meta name="description" content="Directorio navideño de gustos para el intercambio: crea tu expediente y descubre qué regalarle a quien te tocó.">
-  <meta name="theme-color" content="#183D32">
+  <meta name="theme-color" content="#5BC0EB">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%239E2939'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23F5EEDC' font-family='Georgia,serif'%3ES%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="fuentes/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fuentes/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
@@ -45,38 +45,41 @@
 
   <header class="barra-superior">
     <a href="#inicio" class="marca" aria-label="Ir al inicio">
-      <span class="marca-sello" aria-hidden="true">S</span>
-      <span class="marca-texto"><b>El Expediente Secreto de Santa</b><small>Departamento de Regalos del Polo Norte · Navidad 2026</small></span>
+      <span class="marca-sello" aria-hidden="true">🎅</span>
+      <span class="marca-texto"><b>Expediente Secreto de Santa</b><small>Intercambio navideño 2026</small></span>
     </a>
   </header>
 
   <main id="app" tabindex="-1">
     <!-- ====================== INICIO: DIRECTORIO ====================== -->
     <section class="vista" id="vista-inicio" data-vista="inicio">
+      <div class="cielo">
       <div class="inicio">
-        <div class="decor-copos" aria-hidden="true">
-          <svg class="copo c1"><use href="#ico-copo"/></svg>
-          <svg class="copo c2"><use href="#ico-copo"/></svg>
-          <svg class="copo c3"><use href="#ico-estrella"/></svg>
-        </div>
-        <svg class="rama rama-izq" aria-hidden="true"><use href="#ico-rama"/></svg>
-        <svg class="rama rama-der" aria-hidden="true"><use href="#ico-rama"/></svg>
-
-        <p class="antetitulo">Directorio navideño · Navidad 2026</p>
+        <p class="saludo-navidad">¡Feliz Navidad! 🎄</p>
         <h1 class="titulo-principal">El Departamento Secreto de Regalos de Santa</h1>
-        <p class="subtitulo">Este año queremos que todos reciban algo que realmente les guste. Crea tu expediente con tus gustos y, cuando sepas a quién te tocó en el sorteo, búscalo aquí para descubrir qué regalarle.</p>
-
+        <p class="subtitulo">Este año queremos que todos reciban algo que de verdad les guste. Antes del sorteo, deja aquí tus pistas: de una a tres opciones de regalo o tus gustos para que te sorprendan.</p>
         <div class="fila-hero">
-          <div class="estampilla-presupuesto" role="note">
-            <span class="estampilla-borde">
-              <small>Presupuesto del intercambio</small>
-              <b data-presupuesto>$300 a $400 MXN</b>
-            </span>
-          </div>
-          <a href="#crear" class="btn btn-primario btn-grande" data-btn-crear>✦ Crear mi expediente</a>
+          <a href="#crear" class="btn btn-primario btn-grande" data-btn-crear>🎁 Crear mi expediente</a>
+          <span class="presupuesto" role="note">Presupuesto: <b data-presupuesto>$300 a $400 MXN</b></span>
         </div>
         <div id="aviso-pendiente"></div>
+        <div class="desfile" data-desfile aria-hidden="true"></div>
       </div>
+      <div class="colinas" aria-hidden="true">
+        <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+          <path d="M0 120 C180 60 330 70 480 105 C640 140 760 60 930 70 C1100 80 1250 130 1440 95 L1440 200 L0 200Z" fill="#DDF1FB"/>
+          <g fill="#1FA266"><path d="M130 92 l18 40 h-36z"/><path d="M160 98 l14 32 h-28z"/><path d="M1220 104 l20 44 h-40z"/><path d="M1255 112 l14 32 h-28z"/><path d="M840 70 l16 36 h-32z"/></g>
+          <g><rect x="600" y="98" width="46" height="34" fill="#FFC83D"/><path d="M594 100 l29 -24 l29 24z" fill="#E5383B"/><rect x="617" y="114" width="12" height="18" fill="#B81F2C"/>
+             <rect x="980" y="82" width="38" height="30" fill="#FFFFFF"/><path d="M975 84 l24 -20 l24 20z" fill="#7B61FF"/><rect x="993" y="96" width="10" height="16" fill="#5B43D6"/></g>
+          <path d="M0 150 C240 110 420 120 640 150 C860 180 1080 120 1440 140 L1440 200 L0 200Z" fill="#F1F9FE"/>
+        </svg>
+      </div>
+      </div>
+      <ol class="como-funciona" aria-label="Cómo funciona">
+        <li><span class="cf-icono" aria-hidden="true">✍️</span><b>1. Antes del sorteo</b>Crea tu expediente. Toma de 1 a 3 minutos.</li>
+        <li><span class="cf-icono" aria-hidden="true">🎩</span><b>2. Sorteo con papelitos</b>Como siempre, en persona.</li>
+        <li><span class="cf-icono" aria-hidden="true">🔎</span><b>3. Busca a quien te tocó</b>Abre su expediente y elige su regalo.</li>
+      </ol>
 
       <div class="directorio">
         <div class="directorio-cabeza">
@@ -119,8 +122,8 @@
           <div class="carpeta-fondo"></div>
           <div class="carpeta-hoja h1"></div>
           <div class="carpeta-hoja h2"></div>
-          <div class="carpeta-frente"><span>Expediente</span></div>
-          <div class="sello-aprobado">Aprobado</div>
+          <div class="carpeta-frente"><span>🎁</span></div>
+          <div class="sello-aprobado">¡Listo!</div>
         </div>
         <p class="creando-texto" data-creando-texto>Clasificando tus gustos…</p>
       </div>
@@ -145,7 +148,7 @@
   </main>
 
   <footer class="pie">
-    <svg class="pie-copo" aria-hidden="true"><use href="#ico-copo"/></svg>
+    <p class="pie-feliz">¡Feliz Navidad y próspero 2027! ✨</p>
     <p>Departamento de Regalos del Polo Norte · Navidad 2026</p>
     <p class="pie-mini">Los expedientes son visibles para todas las personas que participan en el intercambio.</p>
   </footer>
