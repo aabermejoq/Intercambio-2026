@@ -2,26 +2,40 @@
 
 Pruebas automáticas de extremo a extremo con un navegador Chromium real (Playwright), servido igual que en GitHub Pages. Se simularon tres dispositivos: el teléfono de quien crea su expediente (que se cerró y se volvió a abrir), el teléfono de quien regala y la computadora del organizador.
 
-**Resultado: 76 de 76 pruebas aprobadas, sin errores en la consola.**
+**Resultado: 92 de 92 pruebas aprobadas, sin errores en la consola.**
 
 | | Prueba |
 |---|---|
 | ✅ | Inicio muestra el directorio en tarjetas |
-| ✅ | Tarjeta: nombre, descripción e intereses |
+| ✅ | Tarjeta: nombre, descripción y cómo quiere su regalo |
+| ✅ | Inicio con contexto y saludo navideño |
 | ✅ | Tarjeta: avatar y emoji |
 | ✅ | Sin desbordamiento horizontal en teléfono |
 | ✅ | Sin enlace visible al panel |
 | ✅ | Guardado automático del avance |
-| ✅ | Cuestionario corto (10 pantallas, 5 etapas) |
+| ✅ | Bienvenida con contexto y saludo navideño |
+| ✅ | Dos caminos: tres opciones o gustos |
+| ✅ | Camino rápido: solo 2 pasos |
 | ✅ | Valida que haya nombre |
 | ✅ | No pide apellidos, teléfono, dirección ni edad |
 | ✅ | Elegir avatar y emoji |
-| ✅ | Emoji personalizado (solo uno) |
-| ✅ | Máximo tres ideas |
+| ✅ | Sin preguntas abiertas salvo el nombre |
+| ✅ | Empieza con un solo espacio para una opción |
+| ✅ | Pide al menos una opción |
+| ✅ | Máximo tres opciones |
+| ✅ | Puede quedarse con una, dos o tres (quitar una) |
+| ✅ | En el camino rápido el botón ya dice Guardar |
+| ✅ | Opción de agregar también sus gustos |
+| ✅ | Gustos: todo opción múltiple |
+| ✅ | Favoritos: opción múltiple; solo el equipo se escribe |
+| ✅ | Equipo y libros aparecen porque eligió Deportes y Leer |
+| ✅ | Sin tiendas ni relojes |
+| ✅ | Lo que NO: todo opción múltiple |
 | ✅ | Aviso de privacidad visible en la última pantalla |
 | ✅ | Atrás conserva respuestas |
 | ✅ | Aviso de privacidad antes de guardar (texto exacto) |
 | ✅ | Cancelar el aviso regresa al cuestionario |
+| ✅ | Pantalla final con saludo navideño |
 | ✅ | Pantalla final sin códigos |
 | ✅ | Sin fecha de intercambio |
 | ✅ | Botón de correo a maribel.ramiro@banxico.org.mx |
@@ -40,17 +54,17 @@ Pruebas automáticas de extremo a extremo con un navegador Chromium real (Playwr
 | ✅ | Otro teléfono: aún no ve lo no publicado |
 | ✅ | Buscar por nombre (sin acentos) |
 | ✅ | Mensaje claro si no encuentra a nadie |
+| ✅ | Expediente muestra «sus opciones de regalo» |
 | ✅ | Expediente muestra «lo que le gusta» |
 | ✅ | Expediente muestra «lo que no le gusta» |
-| ✅ | Expediente muestra «sus marcas favoritas» |
 | ✅ | Expediente muestra «sus hobbies» |
-| ✅ | Expediente muestra «prendas y accesorios favoritos» |
-| ✅ | Expediente muestra «sus libros pendientes» |
-| ✅ | Expediente muestra «sus productos favoritos» |
-| ✅ | Expediente muestra «su lista de deseos» |
+| ✅ | Expediente muestra «prendas y accesorios que le gustan» |
+| ✅ | Expediente muestra «libros que le gustan» |
 | ✅ | Expediente muestra «preferencias y restricciones» |
 | ✅ | Expediente muestra «pistas para encontrar el regalo perfecto» |
 | ✅ | Expediente muestra «ideas de regalo» |
+| ✅ | Expediente muestra «feliz navidad» |
+| ✅ | Quien solo dejó 3 opciones: se ven destacadas y sin catálogo |
 | ✅ | Expediente muestra «Sus equipos deportivos» |
 | ✅ | Alergia a cacahuate excluye salsas y botanas |
 | ✅ | Audífonos primero (estaban en su lista) |
@@ -81,6 +95,8 @@ Pruebas automáticas de extremo a extremo con un navegador Chromium real (Playwr
 | ✅ | Panel rechaza contraseña incorrecta |
 | ✅ | Sin textos en inglés |
 | ✅ | Sin códigos ni sorteo en la interfaz |
+| ✅ | Una sola opción se muestra como «Su regalo ideal» |
+| ✅ | Catálogo sin relojes ni talleres |
 | ✅ | Catálogo: 50+ ideas dentro del presupuesto |
 
 ## Revisiones adicionales

@@ -16,7 +16,7 @@ La aplicación no participa en el sorteo: los papelitos son cosa tuya. 🎄
 
 ## Mensaje sugerido para el grupo
 
-> 🎄 ¡Llegó el Expediente Secreto de Santa! Entra a este enlace, toca «Crear mi expediente» y cuéntanos tus gustos (son unos 3 minutos): ENLACE
+> 🎄 ¡Llegó el Expediente Secreto de Santa! Entra a este enlace, toca «Crear mi expediente» y deja de una a tres opciones de regalo o cuéntanos tus gustos (de 1 a 3 minutos): ENLACE
 > Al final, toca «Enviar por correo» (llega a maribel.ramiro@banxico.org.mx) y así aparecerás en el directorio. Después del sorteo, busca a quien te tocó y descubre qué le gusta. Presupuesto: $300 a $400.
 
 ## Día a día
