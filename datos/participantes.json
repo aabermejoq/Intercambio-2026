@@ -1,7 +1,7 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-03T18:55:00.000Z",
+ "actualizado": "2026-12-03T19:07:00.000Z",
  "participantes": [
   {
    "v": 2,
@@ -24,17 +24,30 @@
     ],
     "libros": [
      "historia"
-    ]
+    ],
+    "equipos": "America"
    },
    "estilos": [
-    "minimalista"
+    "minimalista",
+    "deportivo",
+    "tecnologico"
    ],
    "modo": "gustos",
    "tiposRegalo": [
     "util"
    ],
+   "restricciones": [
+    "sin-lacteos"
+   ],
+   "noRecibir": [
+    "no-tazas",
+    "no-tarjetas",
+    "no-velas",
+    "no-cosmeticos",
+    "no-accesorios"
+   ],
    "creado": "2026-12-02T23:19:47.117Z",
-   "actualizado": "2026-12-02T23:19:47.117Z",
+   "actualizado": "2026-12-03T19:05:31.549Z",
    "completado": true
   },
   {
