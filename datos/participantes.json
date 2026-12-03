@@ -1,7 +1,7 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-03T19:07:00.000Z",
+ "actualizado": "2026-12-03T22:55:00.000Z",
  "participantes": [
   {
    "v": 2,
@@ -10,42 +10,17 @@
    "apodo": "Aaron",
    "avatar": "santa",
    "emoji": "🎄",
-   "intereses": [
-    "cafe",
-    "dulces-mx",
-    "vino",
-    "lectura",
-    "deportes",
-    "tecnologia"
-   ],
+   "intereses": ["cafe", "dulces-mx", "vino", "lectura", "deportes", "tecnologia"],
    "favoritos": {
-    "prendas": [
-     "playeras"
-    ],
-    "libros": [
-     "historia"
-    ],
-    "equipos": "America y Green Bay Packers"
+    "prendas": ["playeras"],
+    "libros": ["historia"],
+    "equipos": "America"
    },
-   "estilos": [
-    "minimalista",
-    "deportivo",
-    "tecnologico"
-   ],
+   "estilos": ["minimalista", "deportivo", "tecnologico"],
    "modo": "gustos",
-   "tiposRegalo": [
-    "util"
-   ],
-   "restricciones": [
-    "sin-lacteos"
-   ],
-   "noRecibir": [
-    "no-tazas",
-    "no-tarjetas",
-    "no-velas",
-    "no-cosmeticos",
-    "no-accesorios"
-   ],
+   "tiposRegalo": ["util"],
+   "restricciones": ["sin-lacteos"],
+   "noRecibir": ["no-tazas", "no-tarjetas", "no-velas", "no-cosmeticos", "no-accesorios"],
    "creado": "2026-12-02T23:19:47.117Z",
    "actualizado": "2026-12-03T19:05:31.549Z",
    "completado": true
@@ -57,33 +32,12 @@
    "apodo": "Alex",
    "avatar": "cascanueces",
    "emoji": "🌵",
-   "intereses": [
-    "cafe",
-    "vino",
-    "snacks",
-    "cine-series",
-    "juegos",
-    "podcasts",
-    "cocina",
-    "ejercicio",
-    "decoracion",
-    "organizadores"
-   ],
-   "estilos": [
-    "tecnologico"
-   ],
+   "intereses": ["cafe", "vino", "snacks", "cine-series", "juegos", "podcasts", "cocina", "ejercicio", "decoracion", "organizadores"],
+   "estilos": ["tecnologico"],
    "modo": "gustos",
-   "tiposRegalo": [
-    "util"
-   ],
-   "restricciones": [
-    "sin-fragancias"
-   ],
-   "noRecibir": [
-    "no-tazas",
-    "no-ropa",
-    "no-cosmeticos"
-   ],
+   "tiposRegalo": ["util"],
+   "restricciones": ["sin-fragancias"],
+   "noRecibir": ["no-tazas", "no-ropa", "no-cosmeticos"],
    "creado": "2026-12-02T23:38:21.139Z",
    "actualizado": "2026-12-02T23:38:21.139Z",
    "completado": true
@@ -95,44 +49,35 @@
    "apodo": "Clau",
    "avatar": "muneco",
    "emoji": "🎧",
-   "intereses": [
-    "cafe",
-    "picante",
-    "snacks",
-    "cine-series",
-    "anime",
-    "manualidades",
-    "tecnologia",
-    "skincare",
-    "maquillaje",
-    "perfumes",
-    "cabello",
-    "organizadores",
-    "papeleria"
-   ],
+   "intereses": ["cafe", "picante", "snacks", "cine-series", "anime", "manualidades", "tecnologia", "skincare", "maquillaje", "perfumes", "cabello", "organizadores", "papeleria"],
    "favoritos": {
-    "prendas": [
-     "playeras",
-     "bolsas"
-    ]
+    "prendas": ["playeras", "bolsas"]
    },
-   "estilos": [
-    "elegante",
-    "minimalista",
-    "tecnologico",
-    "acogedor"
-   ],
+   "estilos": ["elegante", "minimalista", "tecnologico", "acogedor"],
    "modo": "gustos",
-   "tiposRegalo": [
-    "util"
-   ],
-   "noRecibir": [
-    "no-decoracion",
-    "no-peluches",
-    "no-tarjetas"
-   ],
+   "tiposRegalo": ["util"],
+   "noRecibir": ["no-decoracion", "no-peluches", "no-tarjetas"],
    "creado": "2026-12-03T00:04:50.388Z",
    "actualizado": "2026-12-03T00:04:50.388Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "kfjne422fq",
+   "nombre": "Iker",
+   "apodo": "Iker",
+   "avatar": "pinguino",
+   "emoji": "🎄",
+   "coloresFav": ["azul", "verde"],
+   "modo": "lista",
+   "ideas": [
+    { "nombre": "Bandeja organizador de escritorio", "enlace": "https://a.co/d/01PL44C8", "prioridad": "encantaria" },
+    { "nombre": "Maletín", "enlace": "https://a.co/d/09P8Jvzj", "prioridad": "gustaria" },
+    { "nombre": "Audífonos", "enlace": "https://a.co/d/0e9Oum1g", "prioridad": "gustaria" }
+   ],
+   "notaRegalo": "Talla M. Fan de los artículos numismáticos también.",
+   "creado": "2026-12-02T23:35:55.640Z",
+   "actualizado": "2026-12-03T22:50:48.505Z",
    "completado": true
   },
   {
@@ -144,18 +89,9 @@
    "emoji": "🎸",
    "modo": "lista",
    "ideas": [
-    {
-     "nombre": "Audífonos",
-     "prioridad": "encantaria"
-    },
-    {
-     "nombre": "Playera deportiva (talla M)",
-     "prioridad": "gustaria"
-    },
-    {
-     "nombre": "Gorra",
-     "prioridad": "gustaria"
-    }
+    { "nombre": "Audífonos", "prioridad": "encantaria" },
+    { "nombre": "Playera deportiva (talla M)", "prioridad": "gustaria" },
+    { "nombre": "Gorra", "prioridad": "gustaria" }
    ],
    "creado": "2026-12-03T03:58:16.892Z",
    "actualizado": "2026-12-03T03:58:16.892Z",
@@ -168,40 +104,15 @@
    "apodo": "Mari",
    "avatar": "pinguino",
    "emoji": "🐱",
-   "intereses": [
-    "cafe",
-    "te",
-    "vino",
-    "lectura",
-    "anime",
-    "fotografia",
-    "plantas",
-    "senderismo"
-   ],
+   "intereses": ["cafe", "te", "vino", "lectura", "anime", "fotografia", "plantas", "senderismo"],
    "favoritos": {
-    "prendas": [
-     "pijamas"
-    ],
-    "libros": [
-     "novela",
-     "misterio",
-     "comic"
-    ]
+    "prendas": ["pijamas"],
+    "libros": ["novela", "misterio", "comic"]
    },
-   "estilos": [
-    "natural"
-   ],
+   "estilos": ["natural"],
    "modo": "gustos",
-   "tiposRegalo": [
-    "util"
-   ],
-   "noRecibir": [
-    "no-tazas",
-    "no-peluches",
-    "no-decoracion",
-    "no-accesorios",
-    "no-tarjetas"
-   ],
+   "tiposRegalo": ["util"],
+   "noRecibir": ["no-tazas", "no-peluches", "no-decoracion", "no-accesorios", "no-tarjetas"],
    "creado": "2026-12-02T23:02:00.580Z",
    "actualizado": "2026-12-02T23:07:13.012Z",
    "completado": true
@@ -215,10 +126,7 @@
    "emoji": "🎁",
    "modo": "lista",
    "ideas": [
-    {
-     "nombre": "Una corbata",
-     "prioridad": "encantaria"
-    }
+    { "nombre": "Una corbata", "prioridad": "encantaria" }
    ],
    "creado": "2026-12-03T17:15:28.472Z",
    "actualizado": "2026-12-03T17:15:28.472Z",
@@ -231,61 +139,15 @@
    "apodo": "Tambito",
    "avatar": "cascanueces",
    "emoji": "✈️",
-   "intereses": [
-    "cafe",
-    "chocolate",
-    "vino",
-    "cine-series",
-    "musica",
-    "lectura",
-    "fotografia",
-    "plantas",
-    "senderismo",
-    "tecnologia",
-    "viajes",
-    "museos",
-    "perfumes",
-    "tazas",
-    "papeleria",
-    "organizadores",
-    "accesorios",
-    "decoracion"
-   ],
+   "intereses": ["cafe", "chocolate", "vino", "cine-series", "musica", "lectura", "fotografia", "plantas", "senderismo", "tecnologia", "viajes", "museos", "perfumes", "tazas", "papeleria", "organizadores", "accesorios", "decoracion"],
    "favoritos": {
-    "prendas": [
-     "playeras",
-     "pijamas",
-     "gorras"
-    ],
-    "libros": [
-     "novela",
-     "scifi",
-     "historia",
-     "biografias"
-    ]
+    "prendas": ["playeras", "pijamas", "gorras"],
+    "libros": ["novela", "scifi", "historia", "biografias"]
    },
-   "estilos": [
-    "minimalista",
-    "elegante",
-    "clasico",
-    "vintage",
-    "tecnologico",
-    "natural",
-    "acogedor"
-   ],
+   "estilos": ["minimalista", "elegante", "clasico", "vintage", "tecnologico", "natural", "acogedor"],
    "modo": "gustos",
-   "tiposRegalo": [
-    "util",
-    "divertido",
-    "experiencia"
-   ],
-   "noRecibir": [
-    "no-dulces",
-    "no-velas",
-    "no-cosmeticos",
-    "no-peluches",
-    "no-accesorios"
-   ],
+   "tiposRegalo": ["util", "divertido", "experiencia"],
+   "noRecibir": ["no-dulces", "no-velas", "no-cosmeticos", "no-peluches", "no-accesorios"],
    "creado": "2026-12-03T17:19:18.794Z",
    "actualizado": "2026-12-03T17:19:18.794Z",
    "completado": true
@@ -297,49 +159,17 @@
    "apodo": "Víc",
    "avatar": "oso",
    "emoji": "☕",
-   "intereses": [
-    "cafe",
-    "vino",
-    "deportes",
-    "cine-series",
-    "lectura",
-    "ejercicio",
-    "viajes",
-    "perfumes",
-    "accesorios",
-    "decoracion"
-   ],
+   "intereses": ["cafe", "vino", "deportes", "cine-series", "lectura", "ejercicio", "viajes", "perfumes", "accesorios", "decoracion"],
    "favoritos": {
-    "prendas": [
-     "pijamas",
-     "calcetines"
-    ],
+    "prendas": ["pijamas", "calcetines"],
     "equipos": "Pachuca",
-    "libros": [
-     "novela",
-     "misterio",
-     "fantasia",
-     "poesia"
-    ]
+    "libros": ["novela", "misterio", "fantasia", "poesia"]
    },
-   "estilos": [
-    "clasico",
-    "deportivo"
-   ],
+   "estilos": ["clasico", "deportivo"],
    "modo": "gustos",
-   "tiposRegalo": [
-    "experiencia",
-    "util"
-   ],
-   "restricciones": [
-    "sin-azucar"
-   ],
-   "noRecibir": [
-    "no-tazas",
-    "no-dulces",
-    "no-cosmeticos",
-    "no-peluches"
-   ],
+   "tiposRegalo": ["experiencia", "util"],
+   "restricciones": ["sin-azucar"],
+   "noRecibir": ["no-tazas", "no-dulces", "no-cosmeticos", "no-peluches"],
    "creado": "2026-12-03T17:24:05.151Z",
    "actualizado": "2026-12-03T17:24:05.151Z",
    "completado": true
