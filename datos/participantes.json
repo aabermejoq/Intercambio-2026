@@ -1,7 +1,7 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-03T00:12:00.000Z",
+ "actualizado": "2026-12-03T18:55:00.000Z",
  "participantes": [
   {
    "v": 2,
@@ -124,6 +124,32 @@
   },
   {
    "v": 2,
+   "id": "dqn2ef27w7",
+   "nombre": "Jonathan",
+   "apodo": "Jon",
+   "avatar": "muneco",
+   "emoji": "🎸",
+   "modo": "lista",
+   "ideas": [
+    {
+     "nombre": "Audífonos",
+     "prioridad": "encantaria"
+    },
+    {
+     "nombre": "Playera deportiva (talla M)",
+     "prioridad": "gustaria"
+    },
+    {
+     "nombre": "Gorra",
+     "prioridad": "gustaria"
+    }
+   ],
+   "creado": "2026-12-03T03:58:16.892Z",
+   "actualizado": "2026-12-03T03:58:16.892Z",
+   "completado": true
+  },
+  {
+   "v": 2,
    "id": "e7mjh95adm",
    "nombre": "Maribel",
    "apodo": "Mari",
@@ -165,6 +191,144 @@
    ],
    "creado": "2026-12-02T23:02:00.580Z",
    "actualizado": "2026-12-02T23:07:13.012Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "bmhmqvkga8",
+   "nombre": "Enrique",
+   "apodo": "Quique",
+   "avatar": "galleta",
+   "emoji": "🎁",
+   "modo": "lista",
+   "ideas": [
+    {
+     "nombre": "Una corbata",
+     "prioridad": "encantaria"
+    }
+   ],
+   "creado": "2026-12-03T17:15:28.472Z",
+   "actualizado": "2026-12-03T17:15:28.472Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "z9882f8zna",
+   "nombre": "Javier Valdez",
+   "apodo": "Tambito",
+   "avatar": "cascanueces",
+   "emoji": "✈️",
+   "intereses": [
+    "cafe",
+    "chocolate",
+    "vino",
+    "cine-series",
+    "musica",
+    "lectura",
+    "fotografia",
+    "plantas",
+    "senderismo",
+    "tecnologia",
+    "viajes",
+    "museos",
+    "perfumes",
+    "tazas",
+    "papeleria",
+    "organizadores",
+    "accesorios",
+    "decoracion"
+   ],
+   "favoritos": {
+    "prendas": [
+     "playeras",
+     "pijamas",
+     "gorras"
+    ],
+    "libros": [
+     "novela",
+     "scifi",
+     "historia",
+     "biografias"
+    ]
+   },
+   "estilos": [
+    "minimalista",
+    "elegante",
+    "clasico",
+    "vintage",
+    "tecnologico",
+    "natural",
+    "acogedor"
+   ],
+   "modo": "gustos",
+   "tiposRegalo": [
+    "util",
+    "divertido",
+    "experiencia"
+   ],
+   "noRecibir": [
+    "no-dulces",
+    "no-velas",
+    "no-cosmeticos",
+    "no-peluches",
+    "no-accesorios"
+   ],
+   "creado": "2026-12-03T17:19:18.794Z",
+   "actualizado": "2026-12-03T17:19:18.794Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "73bm3tkz55",
+   "nombre": "Víctor Manuel",
+   "apodo": "Víc",
+   "avatar": "oso",
+   "emoji": "☕",
+   "intereses": [
+    "cafe",
+    "vino",
+    "deportes",
+    "cine-series",
+    "lectura",
+    "ejercicio",
+    "viajes",
+    "perfumes",
+    "accesorios",
+    "decoracion"
+   ],
+   "favoritos": {
+    "prendas": [
+     "pijamas",
+     "calcetines"
+    ],
+    "equipos": "Pachuca",
+    "libros": [
+     "novela",
+     "misterio",
+     "fantasia",
+     "poesia"
+    ]
+   },
+   "estilos": [
+    "clasico",
+    "deportivo"
+   ],
+   "modo": "gustos",
+   "tiposRegalo": [
+    "experiencia",
+    "util"
+   ],
+   "restricciones": [
+    "sin-azucar"
+   ],
+   "noRecibir": [
+    "no-tazas",
+    "no-dulces",
+    "no-cosmeticos",
+    "no-peluches"
+   ],
+   "creado": "2026-12-03T17:24:05.151Z",
+   "actualizado": "2026-12-03T17:24:05.151Z",
    "completado": true
   }
  ]
