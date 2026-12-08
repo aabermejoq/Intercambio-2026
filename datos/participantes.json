@@ -1,7 +1,7 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-03T22:55:00.000Z",
+ "actualizado": "2026-12-08T23:15:00.000Z",
  "participantes": [
   {
    "v": 2,
@@ -11,11 +11,7 @@
    "avatar": "santa",
    "emoji": "🎄",
    "intereses": ["cafe", "dulces-mx", "vino", "lectura", "deportes", "tecnologia"],
-   "favoritos": {
-    "prendas": ["playeras"],
-    "libros": ["historia"],
-    "equipos": "America y Green Bay Packers"
-   },
+   "favoritos": {"prendas": ["playeras"], "libros": ["historia"], "equipos": "America y Green Bay Packers"},
    "estilos": ["minimalista", "deportivo", "tecnologico"],
    "modo": "gustos",
    "tiposRegalo": ["util"],
@@ -50,15 +46,28 @@
    "avatar": "muneco",
    "emoji": "🎧",
    "intereses": ["cafe", "picante", "snacks", "cine-series", "anime", "manualidades", "tecnologia", "skincare", "maquillaje", "perfumes", "cabello", "organizadores", "papeleria"],
-   "favoritos": {
-    "prendas": ["playeras", "bolsas"]
-   },
+   "favoritos": {"prendas": ["playeras", "bolsas"]},
    "estilos": ["elegante", "minimalista", "tecnologico", "acogedor"],
    "modo": "gustos",
    "tiposRegalo": ["util"],
    "noRecibir": ["no-decoracion", "no-peluches", "no-tarjetas"],
    "creado": "2026-12-03T00:04:50.388Z",
    "actualizado": "2026-12-03T00:04:50.388Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "6xy4rhv7tm",
+   "nombre": "David G",
+   "apodo": "David",
+   "avatar": "reno",
+   "emoji": "🎮",
+   "intereses": ["videojuegos", "juegos", "ejercicio", "cocina"],
+   "modo": "gustos",
+   "tiposRegalo": ["util", "divertido"],
+   "noRecibir": ["no-cosmeticos"],
+   "creado": "2026-12-08T21:18:22.384Z",
+   "actualizado": "2026-12-08T21:22:34.232Z",
    "completado": true
   },
   {
@@ -71,9 +80,9 @@
    "coloresFav": ["azul", "verde"],
    "modo": "lista",
    "ideas": [
-    { "nombre": "Bandeja organizador de escritorio", "enlace": "https://a.co/d/01PL44C8", "prioridad": "encantaria" },
-    { "nombre": "Maletín", "enlace": "https://a.co/d/09P8Jvzj", "prioridad": "gustaria" },
-    { "nombre": "Audífonos", "enlace": "https://a.co/d/0e9Oum1g", "prioridad": "gustaria" }
+    {"nombre": "Bandeja organizador de escritorio", "enlace": "https://a.co/d/01PL44C8", "prioridad": "encantaria"},
+    {"nombre": "Maletín", "enlace": "https://a.co/d/09P8Jvzj", "prioridad": "gustaria"},
+    {"nombre": "Audífonos", "enlace": "https://a.co/d/0e9Oum1g", "prioridad": "gustaria"}
    ],
    "notaRegalo": "Talla M. Fan de los artículos numismáticos también.",
    "creado": "2026-12-02T23:35:55.640Z",
@@ -89,9 +98,9 @@
    "emoji": "🎸",
    "modo": "lista",
    "ideas": [
-    { "nombre": "Audífonos", "prioridad": "encantaria" },
-    { "nombre": "Playera deportiva (talla M)", "prioridad": "gustaria" },
-    { "nombre": "Gorra", "prioridad": "gustaria" }
+    {"nombre": "Audífonos", "prioridad": "encantaria"},
+    {"nombre": "Playera deportiva (talla M)", "prioridad": "gustaria"},
+    {"nombre": "Gorra", "prioridad": "gustaria"}
    ],
    "creado": "2026-12-03T03:58:16.892Z",
    "actualizado": "2026-12-03T03:58:16.892Z",
@@ -105,10 +114,7 @@
    "avatar": "pinguino",
    "emoji": "🐱",
    "intereses": ["cafe", "te", "vino", "lectura", "anime", "fotografia", "plantas", "senderismo"],
-   "favoritos": {
-    "prendas": ["pijamas"],
-    "libros": ["novela", "misterio", "comic"]
-   },
+   "favoritos": {"prendas": ["pijamas"], "libros": ["novela", "misterio", "comic"]},
    "estilos": ["natural"],
    "modo": "gustos",
    "tiposRegalo": ["util"],
@@ -126,10 +132,27 @@
    "emoji": "🎁",
    "modo": "lista",
    "ideas": [
-    { "nombre": "Una corbata", "prioridad": "encantaria" }
+    {"nombre": "Una corbata", "prioridad": "encantaria"}
    ],
    "creado": "2026-12-03T17:15:28.472Z",
    "actualizado": "2026-12-03T17:15:28.472Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "9yjw4z9yuq",
+   "nombre": "Rodrigo",
+   "apodo": "Rodrigo",
+   "avatar": "estrella",
+   "emoji": "🎁",
+   "modo": "lista",
+   "ideas": [
+    {"nombre": "Un lego", "enlace": "https://meli.la/2tvwJRw", "prioridad": "encantaria"},
+    {"nombre": "Un juego de mesa", "enlace": "https://meli.la/33Hsk8x", "prioridad": "gustaria"}
+   ],
+   "notaRegalo": "Cualquier lego es bueno, pero ya tengo los de las plantitas que vienen juntas y me gusta Star Wars.",
+   "creado": "2026-12-08T22:22:25.806Z",
+   "actualizado": "2026-12-08T22:22:25.806Z",
    "completado": true
   },
   {
@@ -140,10 +163,7 @@
    "avatar": "cascanueces",
    "emoji": "✈️",
    "intereses": ["cafe", "chocolate", "vino", "cine-series", "musica", "lectura", "fotografia", "plantas", "senderismo", "tecnologia", "viajes", "museos", "perfumes", "tazas", "papeleria", "organizadores", "accesorios", "decoracion"],
-   "favoritos": {
-    "prendas": ["playeras", "pijamas", "gorras"],
-    "libros": ["novela", "scifi", "historia", "biografias"]
-   },
+   "favoritos": {"prendas": ["playeras", "pijamas", "gorras"], "libros": ["novela", "scifi", "historia", "biografias"]},
    "estilos": ["minimalista", "elegante", "clasico", "vintage", "tecnologico", "natural", "acogedor"],
    "modo": "gustos",
    "tiposRegalo": ["util", "divertido", "experiencia"],
@@ -160,11 +180,7 @@
    "avatar": "oso",
    "emoji": "☕",
    "intereses": ["cafe", "vino", "deportes", "cine-series", "lectura", "ejercicio", "viajes", "perfumes", "accesorios", "decoracion"],
-   "favoritos": {
-    "prendas": ["pijamas", "calcetines"],
-    "equipos": "Pachuca",
-    "libros": ["novela", "misterio", "fantasia", "poesia"]
-   },
+   "favoritos": {"prendas": ["pijamas", "calcetines"], "equipos": "Pachuca", "libros": ["novela", "misterio", "fantasia", "poesia"]},
    "estilos": ["clasico", "deportivo"],
    "modo": "gustos",
    "tiposRegalo": ["experiencia", "util"],
