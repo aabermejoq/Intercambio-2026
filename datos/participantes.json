@@ -1,7 +1,7 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-09T16:20:00.000Z",
+ "actualizado": "2026-12-09T17:25:00.000Z",
  "participantes": [
   {
    "v": 2,
@@ -19,6 +19,24 @@
    "noRecibir": ["no-tazas", "no-tarjetas", "no-velas", "no-cosmeticos", "no-accesorios"],
    "creado": "2026-12-02T23:19:47.117Z",
    "actualizado": "2026-12-03T19:05:31.549Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "q9y3dcttwc",
+   "nombre": "Alan",
+   "apodo": "Alan",
+   "avatar": "gato",
+   "emoji": "🎸",
+   "modo": "lista",
+   "ideas": [
+    {"nombre": "Lego", "enlace": "https://www.amazon.com.mx/gp/product/B0DHLGFRV3/ref=ox_sc_act_title_3?smid=AVDBXBAVVSXLQ&psc=1", "prioridad": "encantaria"},
+    {"nombre": "Tarjeta MicroSD", "enlace": "https://www.amazon.com.mx/gp/product/B077QJ1HVT/ref=ox_sc_act_title_5?smid=AVDBXBAVVSXLQ&psc=1", "prioridad": "gustaria"},
+    {"nombre": "Libro", "enlace": "https://www.amazon.com.mx/gp/product/0374292884/ref=ox_sc_act_title_7?smid=ALC8KWL0MOERL&psc=1", "prioridad": "gustaria"}
+   ],
+   "notaRegalo": "Cualquier libro o lego se agradece :)",
+   "creado": "2026-12-09T16:30:21.471Z",
+   "actualizado": "2026-12-09T16:35:30.982Z",
    "completado": true
   },
   {
@@ -88,6 +106,23 @@
   },
   {
    "v": 2,
+   "id": "kexxhqfjrs",
+   "nombre": "Diego Anguiano",
+   "apodo": "Diego",
+   "avatar": "pinguino",
+   "emoji": "🎧",
+   "modo": "lista",
+   "ideas": [
+    {"nombre": "Un lego", "prioridad": "encantaria"},
+    {"nombre": "CD de Fontaines DC o corbatas lisas", "prioridad": "gustaria"},
+    {"nombre": "Hershey's almendra y nueces india", "prioridad": "gustaria"}
+   ],
+   "creado": "2026-12-06T15:27:15.374Z",
+   "actualizado": "2026-12-09T16:23:24.967Z",
+   "completado": true
+  },
+  {
+   "v": 2,
    "id": "kfjne422fq",
    "nombre": "Iker",
    "apodo": "Iker",
@@ -137,6 +172,23 @@
    "noRecibir": ["no-tazas", "no-peluches", "no-decoracion", "no-accesorios", "no-tarjetas"],
    "creado": "2026-12-02T23:02:00.580Z",
    "actualizado": "2026-12-02T23:07:13.012Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "rxf3yxygpk",
+   "nombre": "Maureen",
+   "apodo": "Maureen",
+   "avatar": "santa",
+   "emoji": "✨",
+   "intereses": ["cafe", "dulces-mx", "cine-series", "videojuegos", "deportes", "juegos", "lectura", "ejercicio", "manualidades", "tecnologia", "organizadores", "musica", "accesorios"],
+   "favoritos": {"prendas": ["gorras", "aretes"], "libros": ["historia", "novela", "misterio", "romance"]},
+   "estilos": ["deportivo", "creativo"],
+   "modo": "gustos",
+   "tiposRegalo": ["util", "bonito", "experiencia"],
+   "noRecibir": ["no-tazas", "no-decoracion", "no-cosmeticos", "no-peluches"],
+   "creado": "2026-12-08T23:53:17.001Z",
+   "actualizado": "2026-12-08T23:53:17.001Z",
    "completado": true
   },
   {
