@@ -1,7 +1,7 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-09T18:25:00.000Z",
+ "actualizado": "2026-12-09T21:20:00.000Z",
  "participantes": [
   {
    "v": 2,
@@ -86,6 +86,24 @@
    "noRecibir": ["no-cosmeticos"],
    "creado": "2026-12-08T21:18:22.384Z",
    "actualizado": "2026-12-08T21:22:34.232Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "3g9ek7sxbr",
+   "nombre": "David Sandoval",
+   "apodo": "David",
+   "avatar": "baston",
+   "emoji": "📚",
+   "intereses": ["reposteria", "cafe", "videojuegos", "lectura", "anime", "cocina", "tecnologia", "perfumes"],
+   "favoritos": {"prendas": ["calcetines"], "libros": ["misterio", "scifi", "historia", "novela", "fantasia", "romance"]},
+   "estilos": ["clasico", "acogedor"],
+   "modo": "gustos",
+   "tiposRegalo": ["divertido", "util", "sentimental"],
+   "restricciones": ["sin-lacteos", "sin-plantas"],
+   "noRecibir": ["no-cosmeticos", "no-peluches"],
+   "creado": "2026-12-09T20:50:06.165Z",
+   "actualizado": "2026-12-09T20:51:58.975Z",
    "completado": true
   },
   {
@@ -227,6 +245,23 @@
   },
   {
    "v": 2,
+   "id": "n36hrvbxmz",
+   "nombre": "Pedro O",
+   "apodo": "Pedro",
+   "avatar": "oso",
+   "emoji": "🎁",
+   "intereses": ["deportes", "senderismo", "viajes", "tazas"],
+   "estilos": ["minimalista"],
+   "modo": "gustos",
+   "tiposRegalo": ["util"],
+   "restricciones": ["sin-cafeina", "sin-alcohol", "sin-nueces", "sin-azucar", "sin-fragancias", "sin-plantas", "sin-comida"],
+   "noRecibir": ["no-velas", "no-dulces", "no-cosmeticos", "no-peluches", "no-libros", "no-accesorios", "no-tarjetas"],
+   "creado": "2026-12-08T20:50:42.060Z",
+   "actualizado": "2026-12-08T20:50:42.060Z",
+   "completado": true
+  },
+  {
+   "v": 2,
    "id": "bmhmqvkga8",
    "nombre": "Enrique",
    "apodo": "Quique",
@@ -285,7 +320,7 @@
    "favoritos": {"prendas": ["pijamas", "calcetines"], "equipos": "Pachuca", "libros": ["novela", "misterio", "fantasia", "poesia"]},
    "estilos": ["clasico", "deportivo"],
    "modo": "gustos",
-   "tiposRegalo": ["util", "divertido"],
+   "tiposRegalo": ["experiencia", "util"],
    "restricciones": ["sin-azucar"],
    "noRecibir": ["no-tazas", "no-dulces", "no-cosmeticos", "no-peluches"],
    "creado": "2026-12-03T17:24:05.151Z",
