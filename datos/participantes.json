@@ -1,7 +1,7 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-09T17:25:00.000Z",
+ "actualizado": "2026-12-09T18:25:00.000Z",
  "participantes": [
   {
    "v": 2,
@@ -119,6 +119,23 @@
    ],
    "creado": "2026-12-06T15:27:15.374Z",
    "actualizado": "2026-12-09T16:23:24.967Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "bgthkvz6r2",
+   "nombre": "Ezequiel",
+   "apodo": "Ezequiel",
+   "avatar": "muneco",
+   "emoji": "☕",
+   "modo": "lista",
+   "ideas": [
+    {"nombre": "Vino tinto", "prioridad": "encantaria"},
+    {"nombre": "Taza", "prioridad": "gustaria"},
+    {"nombre": "Libro", "prioridad": "gustaria"}
+   ],
+   "creado": "2026-12-09T18:00:35.486Z",
+   "actualizado": "2026-12-09T18:00:35.486Z",
    "completado": true
   },
   {
@@ -268,7 +285,7 @@
    "favoritos": {"prendas": ["pijamas", "calcetines"], "equipos": "Pachuca", "libros": ["novela", "misterio", "fantasia", "poesia"]},
    "estilos": ["clasico", "deportivo"],
    "modo": "gustos",
-   "tiposRegalo": ["experiencia", "util"],
+   "tiposRegalo": ["util", "divertido"],
    "restricciones": ["sin-azucar"],
    "noRecibir": ["no-tazas", "no-dulces", "no-cosmeticos", "no-peluches"],
    "creado": "2026-12-03T17:24:05.151Z",
