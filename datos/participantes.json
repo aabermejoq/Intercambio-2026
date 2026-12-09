@@ -1,7 +1,7 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-08T23:15:00.000Z",
+ "actualizado": "2026-12-09T16:20:00.000Z",
  "participantes": [
   {
    "v": 2,
@@ -72,6 +72,22 @@
   },
   {
    "v": 2,
+   "id": "vrwara3y35",
+   "nombre": "Diana",
+   "apodo": "Diana",
+   "avatar": "reno",
+   "emoji": "🌸",
+   "intereses": ["chocolate", "vino", "cine-series", "ejercicio", "viajes", "skincare", "maquillaje", "perfumes", "velas", "decoracion", "accesorios"],
+   "favoritos": {"prendas": ["pijamas", "bufandas"]},
+   "estilos": ["elegante", "acogedor"],
+   "modo": "gustos",
+   "noRecibir": ["no-tarjetas"],
+   "creado": "2026-12-09T00:01:51.543Z",
+   "actualizado": "2026-12-09T00:01:51.543Z",
+   "completado": true
+  },
+  {
+   "v": 2,
    "id": "kfjne422fq",
    "nombre": "Iker",
    "apodo": "Iker",
@@ -121,6 +137,23 @@
    "noRecibir": ["no-tazas", "no-peluches", "no-decoracion", "no-accesorios", "no-tarjetas"],
    "creado": "2026-12-02T23:02:00.580Z",
    "actualizado": "2026-12-02T23:07:13.012Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "b5c3pgq3x4",
+   "nombre": "Pamela",
+   "apodo": "Pamela",
+   "avatar": "chocolate",
+   "emoji": "✨",
+   "intereses": ["te", "picante", "snacks", "museos", "manualidades", "papeleria"],
+   "estilos": ["clasico"],
+   "modo": "gustos",
+   "tiposRegalo": ["divertido", "bonito"],
+   "restricciones": ["sin-fragancias"],
+   "noRecibir": ["no-peluches"],
+   "creado": "2026-12-09T03:35:56.609Z",
+   "actualizado": "2026-12-09T03:35:56.609Z",
    "completado": true
   },
   {
