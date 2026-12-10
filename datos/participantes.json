@@ -1,7 +1,7 @@
 {
  "formato": "directorio-santa",
  "version": 2,
- "actualizado": "2026-12-09T21:20:00.000Z",
+ "actualizado": "2026-12-10T23:50:00.000Z",
  "participantes": [
   {
    "v": 2,
@@ -54,6 +54,21 @@
    "noRecibir": ["no-tazas", "no-ropa", "no-cosmeticos"],
    "creado": "2026-12-02T23:38:21.139Z",
    "actualizado": "2026-12-02T23:38:21.139Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "s8v3axdxd6",
+   "nombre": "Arturo",
+   "apodo": "Arturo",
+   "avatar": "pinguino",
+   "emoji": "📚",
+   "intereses": ["lectura", "juegos"],
+   "favoritos": {"libros": ["historia", "poesia"]},
+   "modo": "gustos",
+   "noRecibir": ["no-dulces", "no-peluches", "no-tazas"],
+   "creado": "2026-12-10T23:14:18.616Z",
+   "actualizado": "2026-12-10T23:14:18.616Z",
    "completado": true
   },
   {
@@ -277,6 +292,22 @@
   },
   {
    "v": 2,
+   "id": "6jrk22zrhs",
+   "nombre": "Ricardo",
+   "apodo": "Ricardo",
+   "avatar": "muneco",
+   "emoji": "🎧",
+   "intereses": ["chocolate", "cine-series", "lectura", "viajes", "museos", "perfumes", "tazas"],
+   "favoritos": {"prendas": ["playeras"], "libros": ["novela"]},
+   "estilos": ["minimalista"],
+   "modo": "gustos",
+   "tiposRegalo": ["util"],
+   "creado": "2026-12-09T22:06:09.395Z",
+   "actualizado": "2026-12-09T22:06:09.395Z",
+   "completado": true
+  },
+  {
+   "v": 2,
    "id": "9yjw4z9yuq",
    "nombre": "Rodrigo",
    "apodo": "Rodrigo",
@@ -290,6 +321,24 @@
    "notaRegalo": "Cualquier lego es bueno, pero ya tengo los de las plantitas que vienen juntas y me gusta Star Wars.",
    "creado": "2026-12-08T22:22:25.806Z",
    "actualizado": "2026-12-08T22:22:25.806Z",
+   "completado": true
+  },
+  {
+   "v": 2,
+   "id": "vgqm74vj5v",
+   "nombre": "Rosa Flores",
+   "apodo": "Rosy",
+   "avatar": "reno",
+   "emoji": "☕",
+   "modo": "lista",
+   "ideas": [
+    {"nombre": "Vino (carmenere)", "prioridad": "encantaria"},
+    {"nombre": "Café", "prioridad": "gustaria"},
+    {"nombre": "Libro “las nerviosas” de Rosa Chávez", "prioridad": "gustaria"}
+   ],
+   "notaRegalo": "No me gustan tanto los vinos dulces.",
+   "creado": "2026-12-09T22:41:00.342Z",
+   "actualizado": "2026-12-09T22:41:00.342Z",
    "completado": true
   },
   {
